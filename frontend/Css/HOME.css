@@ -36,6 +36,88 @@
       overflow-x: hidden;
       direction: rtl;
     }
+
+    .custom-btn {
+    padding: 12px 30px;
+    background: linear-gradient(45deg, #ff416c, #ff4b2b);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(255, 75, 43, 0.4);
+}
+
+.custom-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(255, 75, 43, 0.6);
+    background: linear-gradient(45deg, #ff4b2b, #ff416c);
+}
+
+
+    .hero {
+        position: relative; /* برای قرارگیری ویدئو و محتوای درون آن */
+        overflow: hidden;   /* جلوگیری از بیرون زدن محتوای ویدئو */
+        min-height: 80vh;   /* حداقل ارتفاع صفحه برای بخش هیرو (قابل تنظیم) */
+        display: flex;      /* برای تراز کردن محتوا در مرکز */
+        align-items: center;/* تراز عمودی محتوا */
+        justify-content: center; /* تراز افقی محتوا */
+        text-align: -webkit-center; /* تراز متن */
+        color: white;       /* رنگ متن */
+    }
+    .hero-video-background {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: -1;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.hero-video-background.is-visible {
+    opacity: 0.6;
+    visibility: visible;
+}
+        .hero-video-background {
+        position: absolute;
+        /* این خط را تغییر دهید: */
+        top: 0; /* ویدئو را به بالای بخش hero می‌چسباند */
+        left: 50%;
+        /* transform را حذف کنید یا تنظیم کنید */
+        transform: translateX(-50%); /* فقط برای وسط چین کردن افقی */
+        object-fit: cover;
+        z-index: -1;
+        opacity: 0.6;
+        max-width: 100%; /* اجازه دهید عرض کامل را بگیرد */
+        max-height: 100%; /* اجازه دهید ارتفاع کامل را بگیرد */
+        width: 100%;     /* عرض 100% */
+        height: 70%;    /* ارتفاع 100% */
+        /* برای بالا بردن یا پایین بردن بیشتر، از margin-top استفاده کنید */
+        margin-top: -400px; /* مثلاً 20 پیکسل به سمت بالا ببرید. این مقدار را تنظیم کنید */
+    }
+.hero-video-toggle {
+    position: relative;
+    z-index: 2;
+    margin-top: 20px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.hero-video-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
 .hero {
   position: relative;
   overflow: hidden;
@@ -51,6 +133,7 @@
   width: 100%;
   height: calc(100% + 40px);
   object-fit: cover;
+  filter: grayscale(100%);
 }
 
     .hero-fade-bottom {
@@ -154,7 +237,7 @@
       content: '';
       position: absolute;
       inset: -1px;
-      border-radius: 60%;
+      border-radius: 50%;
       background: conic-gradient(from 0deg, transparent 60%, var(--gold-dim) 100%);
       animation: spin 8s linear infinite;
       opacity: 0.4;
@@ -173,7 +256,7 @@
     .nav-links a {
       display: block;
       padding: 6px 14px;
-      font-size: 17PX;
+      font-size: 0.8rem;
       font-weight: 500;
       color: var(--text-muted);
       text-decoration: none;
@@ -191,7 +274,7 @@
       transition: var(--transition);
       box-shadow: 0 0 6px var(--gold-glow);
     }
-    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover { color: var(--gold-light); }
     .nav-links a:hover::after { left: 14px; right: 14px; }
 
     /* ============================================================
@@ -373,6 +456,15 @@
     }
 
     /* Gold primary button */
+.btn-golde {
+      background: rgb(2 255 140 / 69%);
+      color: #0a0800;
+      font-weight: 700;
+      border: 1px solid rgba(232,201,106,0.4);
+      box-shadow: 0 4px 24px rgba(201,168,76,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+      text-shadow: none;
+    }
+
     .btn-gold {
       background: linear-gradient(135deg, #6b4c14 0%, #c9a84c 40%, #e8c96a 60%, #c9a84c 80%, #6b4c14 100%);
       color: #0a0800;
@@ -915,188 +1007,6 @@
       margin-top: 4px;
       text-transform: uppercase;
     }
-.donation-section {
-    padding: 48px 0;
-    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.06));
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-}
-
-.donation-wrap {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.donation-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-}
-
-.donation-header h2 {
-    margin: 0 0 6px;
-    font-size: 1.5rem;
-}
-
-.donation-header p {
-    margin: 0;
-    color: var(--muted);
-}
-
-.btn-donate {
-    padding: 12px 18px;
-    border-radius: 999px;
-    background: var(--primary);
-    color: var(--background);
-    text-decoration: none;
-    font-weight: 600;
-    white-space: nowrap;
-}
-
-.donation-card {
-    background: rgba(0,0,0,0.28);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-}
-
-.donation-stats {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.donation-stat {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 14px;
-}
-
-.donation-stat .label {
-    display: block;
-    color: var(--muted);
-    font-size: 0.88rem;
-    margin-bottom: 6px;
-}
-
-.donation-stat strong {
-    font-size: 1.05rem;
-    color: var(--text);
-}
-
-.progress-block {
-    margin-bottom: 20px;
-}
-
-.progress-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    color: var(--muted);
-    margin-bottom: 8px;
-    font-size: 0.92rem;
-}
-
-.progress-bar {
-    width: 100%;
-    height: 14px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.08);
-    overflow: hidden;
-    border: 1px solid var(--line);
-}
-
-.progress-fill {
-    height: 100%;
-    border-radius: inherit;
-    background: linear-gradient(#d4d4d4);
-    transition: width 0.35s ease;
-}
-
-.donation-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 16px;
-}
-
-.donation-recent,
-.donation-info {
-    background: rgba(255,255,255,0.03);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px;
-}
-
-.donation-recent h3,
-.donation-info h3 {
-    margin: 0 0 12px;
-    font-size: 1.05rem;
-}
-
-#recent-supporters-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: grid;
-    gap: 10px;
-}
-
-#recent-supporters-list li {
-    display: flex;
-    justify-content: space-between;
-    gap: 10px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--line);
-}
-
-#recent-supporters-list li:last-child {
-    border-bottom: 0;
-    padding-bottom: 0;
-}
-
-#recent-supporters-list em {
-    color: var(--muted);
-    font-style: normal;
-    white-space: nowrap;
-}
-
-.donation-info p {
-    color: var(--muted);
-    margin: 0 0 14px;
-    line-height: 1.8;
-}
-
-.btn-outline {
-    display: inline-block;
-    padding: 10px 16px;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    color: var(--text);
-    text-decoration: none;
-    background: transparent;
-}
-
-@media (max-width: 768px) {
-    .donation-header,
-    .donation-grid {
-        grid-template-columns: 1fr;
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .donation-stats {
-        grid-template-columns: 1fr;
-    }
-
-    .donation-header {
-        align-items: flex-start;
-    }
-}
 
     /* Special styling for specific games */
     .mod-elden .mod-game-title { color: var(--gold-light); text-shadow: 0 0 30px rgba(201,168,76,0.6); }

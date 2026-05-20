@@ -1,4 +1,4 @@
-/* ---- LOADER ---- */
+  /* ---- LOADER ---- */
   window.addEventListener('load', () => {
     setTimeout(() => {
       document.getElementById('loader').classList.add('hidden');
@@ -164,8 +164,7 @@
   `;
   document.head.appendChild(style);
 
-
-  document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
     const buttons = document.querySelectorAll('.btn'); // انتخاب همه دکمه‌هایی که کلاس 'btn' دارند
 
     buttons.forEach(button => {
@@ -175,7 +174,7 @@
         if (button.classList.contains('btn-server')) {
           window.location.href = ''; // مسیر TeamSpeak
         } else if (button.classList.contains('btn-connect')) {
-          window.location.href = 'https://balad.ir'; // مسیر بله
+          window.location.href = 'ble.ir/join/B8VmCRusDK'; // مسیر بله
         } else if (button.classList.contains('btn-gold')) {
           window.location.href = 'https://soulsbaz.ir/pishnahad.html'; // مسیر ورود
         }
@@ -183,7 +182,8 @@
       });
     });
   });
-   const toggleBtn = document.getElementById("toggleVideoBtn");
+
+     const toggleBtn = document.getElementById("toggleVideoBtn");
 const heroVideo = document.querySelector(".hero-video-background");
 
 // *** اینجا رو اضافه می‌کنیم ***
@@ -200,3 +200,231 @@ toggleBtn.addEventListener("click", function () {
         toggleBtn.textContent = "نمایش ویدیو";
     }
 });
+   
+ const toggleVideoBtn = document.getElementById('toggleVideoBtn');
+  const video = document.querySelector('.hero-video');
+  const heroSection = video.closest('.hero'); // فرض می‌کنیم ویدیو داخل یک section با کلاس hero هست
+
+  // تابع برای آپدیت متن و استایل دکمه
+  function updateButton() {
+    // اگر ویدیو پنهان باشه (یا display: none داشته باشه)
+    if (video.style.display === 'none') {
+      toggleVideoBtn.textContent = 'نمایش ویدیو';
+      // اینجا می‌تونید اگر بک‌گراند اصلی خاصی داره، اون رو فعال کنید.
+      // اگر بک‌گراند اصلی سایت بخشی از CSS خود hero هست، نیازی به کد اضافه نیست.
+    } else {
+      toggleVideoBtn.textContent = 'پنهان کردن ویدیو';
+    }
+  }
+
+  toggleVideoBtn.addEventListener('click', () => {
+    if (video.style.display === 'none') {
+      // اگر ویدیو پنهان بود، نمایش بده
+      video.style.display = 'block'; // یا 'flex', 'inline-block' بسته به display اولیه ویدیو
+      // اگر نیاز بود، صدا رو هم وصل کن
+      // video.muted = false;
+      // video.play(); // اگر autoplay فعال نبود، اینجا play رو صدا بزنید
+      toggleVideoBtn.textContent = 'پنهان کردن ویدیو';
+    } else {
+      // اگر ویدیو نمایش داده شده بود، پنهانش کن
+      video.style.display = 'none';
+      toggleVideoBtn.textContent = 'نمایش ویدیو';
+    }
+  });
+
+  // در ابتدا، مطمئن شو که ویدیو نمایش داده شده و متن دکمه درست است
+  // اگر ویدیو در ابتدا باید پنهان باشه، این خط رو به video.style.display = 'none'; تغییر بدید
+  video.style.display = 'block'; // یا display اولیه ویدیو
+  updateButton();
+
+  (function () {
+  'use strict';
+
+  /* ══════════════════════════════════════════
+     EDITABLE DATA — change these freely
+  ══════════════════════════════════════════ */
+  var SDONATE = {
+    goal:       "500,000",
+    collected:  "244,999",
+    supporters: 20,
+    currency:   'تومان',
+    topSupporters: [
+      { name: 'Soerna', title: 'need dark 2 seamless',         amount: "149,999" },
+      { name: 'juuzzou',       title: 'همینجوری', amount: "50,000"  },
+      { name: 'Radolf',      title: '«واسه یه سولز پلیر هر سختی یه چالشه که رد شدن ازش غیر ممکن نیست»، جامعه سولز ایران باید متحول بشه ، و در کنار قابلیت «های سولز باز» دانشنامه از «سولز ها» به نظرم اضافه بشه اینجوری واقعاً قشنگ میشه ❤️',        amount: "25,000"  }
+    ]
+  };
+
+  /* ── helpers ── */
+  function fmt(n) {
+    return SDONATE.currency + n.toLocaleString('en-US');
+  }
+  function el(id) { return document.getElementById(id); }
+
+  /* ── compute percentage ── */
+  var pct = "50";
+  var remaining = "255,501";
+
+  /* ── populate static text ── */
+  function renderText() {
+    el('sdonate-goal').textContent         = fmt(SDONATE.goal);
+    el('sdonate-goal-inline').textContent  = fmt(SDONATE.goal);
+    el('sdonate-collected').textContent    = fmt(SDONATE.collected);
+    el('sdonate-remaining').textContent    = fmt(remaining);
+    el('sdonate-supporters').textContent   = SDONATE.supporters.toLocaleString('en-US');
+  }
+
+  /* ── render supporter cards ── */
+  function renderCards() {
+    var list = el('sdonate-supporters-list');
+    if (!list) return;
+
+    var symbols = ['I', 'II', 'III'];
+    var fallbackTitles = ['Sovereign of Embers', 'Keeper of the Flame', 'Wandering Ashen One'];
+
+    SDONATE.topSupporters.forEach(function (sup, i) {
+      var rank  = i + 1;
+      var title = sup.title || fallbackTitles[i];
+
+      var card = document.createElement('div');
+      card.className = 'sdonate-card sdonate-card--rank-' + rank;
+      card.setAttribute('role', 'listitem');
+      card.innerHTML =
+        '<div class="sdonate-card__corner sdonate-card__corner--tl"></div>' +
+        '<div class="sdonate-card__corner sdonate-card__corner--tr"></div>' +
+        '<div class="sdonate-card__corner sdonate-card__corner--bl"></div>' +
+        '<div class="sdonate-card__corner sdonate-card__corner--br"></div>' +
+        '<div class="sdonate-card__rank">' +
+          '<div class="sdonate-card__rank-icon">' +
+            '<span class="sdonate-card__rank-num">' + symbols[i] + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="sdonate-card__info">' +
+          '<span class="sdonate-card__name">' + sup.name + '</span>' +
+          '<span class="sdonate-card__title">' + title + '</span>' +
+        '</div>' +
+        '<span class="sdonate-card__amount">' + fmt(sup.amount) + '</span>';
+
+      list.appendChild(card);
+
+      /* stagger entrance */
+      card.style.opacity   = '0';
+      card.style.transform = 'translateX(-14px)';
+      card.style.transition = 'opacity 0.55s ease ' + (0.55 + i * 0.14) + 's, transform 0.55s ease ' + (0.55 + i * 0.14) + 's';
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          card.style.opacity   = '1';
+          card.style.transform = 'translateX(0)';
+        });
+      });
+    });
+  }
+
+  /* ── animate progress bar ── */
+  function animateProgress(target) {
+    var fill     = el('sdonate-fill');
+    var label    = el('sdonate-pct-label');
+    var track    = fill && fill.closest('.sdonate-progress-track');
+    if (!fill || !label || !track) return;
+
+    var start    = performance.now();
+    var duration = 2000;
+
+    function step(now) {
+      var elapsed  = now - start;
+      var t        = Math.min(elapsed / duration, 1);
+      /* ease out expo */
+      var eased    = t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
+      var current  = eased * target;
+
+      fill.style.width           = current.toFixed(2) + '%';
+      label.textContent          = Math.round(current) + '%';
+      track.setAttribute('aria-valuenow', isNaN(current) ? 0 : Math.round(current));
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        fill.style.width  = target + '%';
+       label.textContent = (isNaN(current) ? 0 : Math.round(current)) + '%';        startEmbers(fill);
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ── ember particle system ── */
+  function startEmbers(fillEl) {
+    var container = el('sdonate-embers');
+    if (!container) return;
+
+    var alive = true;
+
+    function spawnBatch(count) {
+      if (!alive || !document.contains(container)) { alive = false; return; }
+      var fillW = fillEl.offsetWidth;
+      if (fillW < 8) return;
+      for (var i = 0; i < count; i++) {
+        (function () {
+          var e    = document.createElement('div');
+          e.className = 'sdonate-ember';
+          var x    = Math.random() * fillW;
+          var dur  = 1100 + Math.random() * 900;
+          var del  = Math.random() * 300;
+          var drft = (Math.random() - 0.5) * 14;
+          var sz   = 1.2 + Math.random() * 2;
+          e.style.cssText =
+            'left:' + x + 'px;' +
+            'width:' + sz + 'px;height:' + sz + 'px;' +
+            'animation-duration:' + dur + 'ms;' +
+            'animation-delay:' + del + 'ms;' +
+            '--drift:' + drft + 'px;';
+          container.appendChild(e);
+          setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, del + dur + 80);
+        }());
+      }
+    }
+
+    /* burst on complete */
+    spawnBatch(16);
+
+    /* rolling spawn */
+    var iv = setInterval(function () {
+      if (!alive || !document.contains(container)) { clearInterval(iv); return; }
+      spawnBatch(3);
+    }, 550);
+  }
+
+  /* ── intersection observer boot ── */
+  function boot() {
+    renderText();
+    renderCards();
+
+    var root = document.querySelector('.sdonate-root');
+    if (!root) return;
+
+    var fired = false;
+    function fire() {
+      if (fired) return;
+      fired = true;
+      setTimeout(function () { animateProgress(pct); }, 260);
+    }
+
+    if ('IntersectionObserver' in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { fire(); obs.disconnect(); }
+        });
+      }, { threshold: 0.2 });
+      obs.observe(root);
+    }
+
+    /* fallback */
+    setTimeout(function () { fire(); }, 900);
+  }
+
+  /* ── init ── */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
+  }
+
+}());

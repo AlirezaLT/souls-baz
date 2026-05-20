@@ -1,0 +1,814 @@
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e2c47a;
+      --gold-dim: #8a6e2e;
+      --bg-dark: #0a0a0c;
+      --bg-card: #111114;
+      --bg-nav: rgba(8, 8, 10, 0.97);
+      --text-primary: #e8e2d4;
+      --text-secondary: #8a8278;
+      --text-muted: #5a5650;
+      --border-subtle: rgba(201, 168, 76, 0.12);
+      --border-card: rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 8px 40px rgba(0,0,0,0.7);
+      --shadow-gold: 0 0 20px rgba(201, 168, 76, 0.15);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* ===== ANIMATED BACKGROUND ===== */
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(25,15,5,0.9) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 40% at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 60%, rgba(80,40,10,0.06) 0%, transparent 60%),
+        linear-gradient(180deg, #06050a 0%, #0c0b0f 30%, #0a0a0c 60%, #070709 100%);
+    }
+
+    /* Floating embers */
+    .ember {
+      position: fixed;
+      width: 2px;
+      height: 2px;
+      border-radius: 60%;
+      background: var(--gold);
+      box-shadow: 0 0 6px 2px rgba(255, 102, 0, 0.9);
+      pointer-events: none;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatEmber linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatEmber {
+      0%   { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 0; }
+      10%  { opacity: 0.8; }
+      50%  { opacity: 0.4; }
+      90%  { opacity: 0.1; }
+      100% { transform: translateY(-10vh) translateX(var(--drift)) scale(1.5); opacity: 0; }
+    }
+
+    /* ===== NAVBAR ===== */
+.navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      background: rgba(6,6,8,0.88);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border-bottom: 1px solid var(--border-gold);
+      box-shadow: 0 1px 40px rgba(0,0,0,0.7), 0 0 0 0.5px var(--border-dim);
+    }
+
+    .navbar::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), var(--gold), var(--gold-dim), transparent);
+      opacity: 0.6;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+      text-shadow: 0 0 18px var(--gold-glow);
+      transition: var(--transition);
+    }
+    .nav-logo:hover { text-shadow: 0 0 30px var(--gold-glow), 0 0 60px var(--gold-glow); }
+
+    .nav-logo-icon {
+      width: 32px; height: 32px;
+      border: 1.5px solid var(--gold-dim);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 12px var(--gold-glow-sm), inset 0 0 8px rgba(201,168,76,0.08);
+      position: relative;
+      overflow: hidden;
+    }
+    .nav-logo-icon::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 60%;
+      background: conic-gradient(from 0deg, transparent 60%, var(--gold-dim) 100%);
+      animation: spin 8s linear infinite;
+      opacity: 0.4;
+    }
+    .nav-logo-icon svg { position: relative; z-index: 1; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 6px 14px;
+      font-size: 17PX;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      letter-spacing: 0.02em;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 50%; right: 50%;
+      height: 1px;
+      background: var(--gold);
+      transition: var(--transition);
+      box-shadow: 0 0 6px var(--gold-glow);
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { left: 14px; right: 14px; }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      position: relative;
+      z-index: 2;
+      padding-top: 56px;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      text-align: center;
+      padding: 64px 24px 48px;
+      position: relative;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(38px, 6vw, 76px);
+      font-weight: 900;
+      color: var(--text-primary);
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-shadow:
+        0 0 40px rgba(201,168,76,0.15),
+        0 2px 0 rgba(0,0,0,0.8);
+      margin-bottom: 16px;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-divider-line {
+      height: 1px;
+      width: 120px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+    }
+
+    .hero-divider-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(201,168,76,0.6);
+    }
+
+    .hero-subtitle {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ===== GAME GRID ===== */
+    .grid-section {
+      padding: 0 24px 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    /* ===== GAME CARD ===== */
+    .game-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border-card);
+      transition: var(--transition);
+      background: #0e0e12;
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 16/9;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .game-card:hover {
+      border-color: rgba(201,168,76,0.25);
+      box-shadow: 0 12px 50px rgba(0,0,0,0.8), 0 0 0 1px rgba(201,168,76,0.1);
+      transform: translateY(-3px);
+    }
+
+    .game-card:hover .card-arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .game-card:hover .card-overlay-hover {
+      opacity: 1;
+    }
+
+    /* Card image area */
+    .card-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .game-card:hover .card-image {
+      transform: scale(1.04);
+    }
+
+    /* Dark gradient backgrounds for each game (CSS art) */
+    .card-bg {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .game-card:hover .card-bg {
+      transform: scale(1.04);
+    }
+
+    /* Elden Ring */
+    .bg-elden {
+      background:
+        radial-gradient(ellipse 60% 70% at 50% 30%, rgba(201,148,20,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 30% 80%, rgba(80,50,10,0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #1a1208 0%, #0d0c0a 40%, #080808 100%);
+    }
+
+    /* Bloodborne */
+    .bg-bloodborne {
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 20%, rgba(40,50,80,0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 70% 70%, rgba(20,30,60,0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #0d1018 0%, #080a10 40%, #070809 100%);
+    }
+
+    /* Dark Souls III */
+    .bg-ds3 {
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 20%, rgba(60,60,80,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 30% 70%, rgba(30,25,15,0.5) 0%, transparent 50%),
+        linear-gradient(180deg, #0e0d12 0%, #090810 40%, #080808 100%);
+    }
+
+    /* Sekiro */
+    .bg-sekiro {
+      background:
+        radial-gradient(ellipse 80% 60% at 40% 30%, rgba(30,40,55,0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 60% 70%, rgba(20,30,20,0.3) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0e12 0%, #080a0e 40%, #080808 100%);
+    }
+
+    /* Dark Souls Remastered */
+    .bg-dsr {
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(80,45,10,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 30% 70%, rgba(40,20,5,0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #100c06 0%, #0c0907 40%, #080808 100%);
+    }
+
+    /* Lies of P */
+    .bg-lop {
+      background:
+        radial-gradient(ellipse 60% 50% at 60% 20%, rgba(50,40,70,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 60% at 20% 70%, rgba(30,20,50,0.3) 0%, transparent 50%),
+        linear-gradient(180deg, #0e0b14 0%, #0a0810 40%, #070708 100%);
+    }
+
+    /* Thymesia */
+    .bg-thymesia {
+      background:
+        radial-gradient(ellipse 80% 60% at 30% 40%, rgba(20,30,45,0.5) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 70% 70%, rgba(10,15,25,0.4) 0%, transparent 50%),
+        linear-gradient(180deg, #090c10 0%, #070810 40%, #070809 100%);
+    }
+
+    /* Lords of the Fallen */
+    .bg-lotf {
+      background:
+        radial-gradient(ellipse 60% 60% at 50% 30%, rgba(20,80,80,0.3) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 50% at 30% 70%, rgba(80,50,10,0.35) 0%, transparent 50%),
+        linear-gradient(180deg, #090e10 0%, #08100f 40%, #080808 100%);
+    }
+
+    /* Mortal Shell */
+    .bg-mortalshell {
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 20%, rgba(50,45,60,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 70% 70%, rgba(30,25,40,0.35) 0%, transparent 50%),
+        linear-gradient(180deg, #0d0c12 0%, #0a0910 40%, #080808 100%);
+    }
+
+    /* Card visual elements */
+    .card-visual {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* CSS art for game icons/characters */
+    .card-glyph {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Elden Ring circle glyph */
+    .glyph-elden {
+      width: 80px;
+      height: 80px;
+    }
+    .glyph-elden svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 20px rgba(201,148,20,0.8)) drop-shadow(0 0 40px rgba(201,148,20,0.4));
+    }
+
+    /* Gradient overlays */
+    .card-gradient-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
+    }
+
+    .card-gradient-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 30%;
+      background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 100%);
+    }
+
+    .card-overlay-hover {
+      position: absolute;
+      inset: 0;
+      background: rgba(201,168,76,0.04);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    /* Card title area */
+    .card-title-area {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-game-title {
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      text-align: center;
+      color: #fff;
+      text-shadow:
+        0 2px 4px rgba(0,0,0,0.8),
+        0 0 30px rgba(255,255,255,0.1);
+      padding: 0 16px;
+      line-height: 1.1;
+    }
+
+    .card-game-title.large { font-size: clamp(20px, 2.8vw, 30px); letter-spacing: 0.05em; }
+    .card-game-title.medium { font-size: clamp(17px, 2.2vw, 24px); letter-spacing: 0.04em; }
+    .card-game-title.small { font-size: clamp(14px, 1.8vw, 19px); letter-spacing: 0.06em; }
+
+    .card-game-subtitle {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.55);
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Card footer / stats */
+    .card-footer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 0;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .stat-item:not(:last-child) {
+      padding-right: 10px;
+    }
+
+    .stat-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stat-icon svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .stat-value {
+      font-family: 'Raleway', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .stat-label {
+      font-family: 'Raleway', sans-serif;
+      font-size: 9px;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .popular-name {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-arrow {
+      margin-left: auto;
+      width: 22px;
+      height: 22px;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      opacity: 0.5;
+      transform: translateX(-4px);
+      transition: var(--transition);
+    }
+
+    .card-arrow svg {
+      width: 10px;
+      height: 10px;
+      stroke: var(--gold-light);
+      stroke-width: 2;
+      fill: none;
+    }
+
+    /* Star icon color */
+    .star-icon { fill: var(--gold); }
+    .mod-icon { fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 1.5; }
+    .cal-icon { fill: none; stroke: rgba(255,255,255,0.45); stroke-width: 1.5; }
+
+    /* ===== FOOTER TEXT ===== */
+    .page-footer {
+      text-align: center;
+      padding: 16px 24px 40px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-tagline {
+      font-family: 'Raleway', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-diamond {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .footer-diamond-line {
+      height: 1px;
+      width: 60px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3));
+    }
+
+    .footer-diamond-line.right {
+      background: linear-gradient(90deg, rgba(201,168,76,0.3), transparent);
+    }
+
+    .footer-diamond-shape {
+      width: 8px;
+      height: 8px;
+      border: 1px solid rgba(201,168,76,0.5);
+      transform: rotate(45deg);
+      position: relative;
+    }
+
+    .footer-diamond-shape::after {
+      content: '';
+      position: absolute;
+      inset: 2px;
+      background: var(--gold-dim);
+      transform: rotate(0deg);
+    }
+
+    /* ===== CSS ART: GAME CHARACTERS ===== */
+
+    /* Elden Ring golden ring */
+    .elden-ring-art {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .er-ring {
+      position: relative;
+      width: 100px;
+      height: 100px;
+    }
+
+    .er-ring::before, .er-ring::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+    }
+
+    .er-ring::before {
+      inset: 0;
+      border: 3px solid rgba(201,148,20,0.8);
+      box-shadow:
+        0 0 20px rgba(201,148,20,0.6),
+        inset 0 0 20px rgba(201,148,20,0.3),
+        0 0 60px rgba(201,148,20,0.2);
+      animation: rotateRing 8s linear infinite;
+    }
+
+    .er-ring::after {
+      inset: 15px;
+      border: 1.5px solid rgba(201,148,20,0.4);
+      box-shadow: 0 0 10px rgba(201,148,20,0.3);
+      animation: rotateRing 6s linear infinite reverse;
+    }
+
+    @keyframes rotateRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .er-inner-glow {
+      position: absolute;
+      inset: 30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,148,20,0.4) 0%, rgba(201,148,20,0.1) 50%, transparent 70%);
+      box-shadow: 0 0 30px rgba(201,148,20,0.5);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.6; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Mountain silhouettes for card backgrounds */
+    .mountain-silhouette {
+      position: absolute;
+      bottom: 56px;
+      left: 0;
+      right: 0;
+      height: 40%;
+      pointer-events: none;
+    }
+
+    /* Character silhouettes */
+    .char-silhouette {
+      position: absolute;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1100px) {
+      .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .nav-links { gap: 0; }
+      .nav-link { padding: 6px 10px; font-size: 12px; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar { padding: 0 16px; }
+      .nav-links { display: none; }
+      .hero { padding: 44px 16px 36px; }
+      .hero-title { font-size: 36px; }
+      .grid-section { padding: 0 12px 40px; }
+      .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .card-footer { padding: 0 10px; gap: 0; }
+      .stat-item { gap: 4px; }
+      .popular-name { font-size: 9px; }
+      .stat-value { font-size: 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .game-grid {
+        grid-template-columns: 1fr;
+      }
+      .game-card { aspect-ratio: 16/8; }
+    }
+
+    /* Subtle noise texture overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* Scanline effect on cards */
+    .card-scanlines {
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.03) 2px,
+        rgba(0,0,0,0.03) 4px
+      );
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    /* Vignette on cards */
+    .card-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
+      pointer-events: none;
+    }
+
+    /* Title special styles */
+    .title-bloodborne { font-style: italic; }
+    .title-lop {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 10%;
+    }
+    .title-lop .lop-line1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 1.8vw, 20px);
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.08em;
+    }
+    .title-lop .lop-p {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(30px, 4vw, 50px);
+      color: #c0392b;
+      line-height: 0.8;
+      text-shadow: 0 0 20px rgba(192,57,43,0.8), 0 0 40px rgba(192,57,43,0.4);
+    }
+    .title-lop .lop-line2 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(13px, 1.8vw, 20px);
+      color: rgba(255,255,255,0.9);
+      letter-spacing: 0.08em;
+    }
+
+    /* Mortal Shell special styling */
+    .title-mortalshell {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(18px, 2.4vw, 28px);
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+      text-align: center;
+      color: rgba(255,255,255,0.88);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 20px rgba(100,80,150,0.3);
+    }
+
+    /* Hover glow line on card top */
+    .card-top-glow {
+      position: absolute;
+      top: 0;
+      left: 10%;
+      right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-dim), transparent);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .game-card:hover .card-top-glow {
+      opacity: 1;
+    }

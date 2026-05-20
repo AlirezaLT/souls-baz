@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="../Css/HOME.css"> 
+  <title>SoulsBaz</title>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">SOULSBAZ</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- CURSOR GLOW -->
+<div id="cursor-glow"></div>
+
+<!-- AMBIENT CANVAS -->
+<canvas id="ambient-canvas"></canvas>
+
+<!-- ============================================================
+     NAVIGATION
+============================================================ -->
+  <nav class="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 1L10.5 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H5.5L8 1Z" fill="#c9a84c" opacity="0.9"/>
+      </svg>
+    </div>
+    SoulsBaz
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">خانه</a></li>
+    <li><a href="#">دانلود مادها</a></li>
+    <li><a href="#">آموزش ها</a></li>
+    <li><a href="#">پیشنهادات</a></li>
+    <li><a href="#">درباره ما</a></li>
+    <li><a href="#">ارتباط با ما</a></li>
+  </ul>
+</nav>
+ 
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg"></div>
+
+<video class="hero-video" autoplay muted loop playsinline>
+  <source src="https://s11.uupload.ir/files/soulsbazmods/c0717409f83929ea90ed524d5409e19b64635263-720p_1.mp4?play" type="video/mp4">
+</video>
+
+
+  <div class="hero-fade-bottom"></div>
+  <div class="hero-bg-image"></div>
+  <div class="hero-vignette"></div>
+
+  <div class="hero-content">
+    <div class="hero-brand reveal">SoulsBaz</div>
+
+    <h1 class="hero-title reveal reveal-delay-1">
+      با اینترنت ملی با دوستات آنلاین<br />
+      <span class="accent">سولزلایک بازی کن.</span>
+    </h1>
+
+    <p class="hero-subtitle reveal reveal-delay-2">
+      یاد بگیر چطور Elden Ring، Dark Souls و هر سولزلایکی رو با رفیقت آنلاین بازی کنی.
+      حتی وقتی اینترنت محدود و داخلیه، سریع، دسته‌شده و مرحله‌به‌مرحله.
+    </p>
+
+    <div class="hero-cta-group reveal reveal-delay-3">
+      
+      
+      
+
+
+        <button class="btn btn-server" onclick="window.location.href='ts3server://5.57.35.3?port=6013'" type="button" tabindex="0" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 bg-primary [a]:hover:bg-primary/80 h-9 gap-1.5 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 rounded-2xl border-slate-500 bg-linear-to-l from-slate-700 to-slate-600 px-8 py-6 text-white hover:opacity-90"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M244.2 346.79c2.4-12.3-12-30-32.4-48.7-20.9-19.2-48.2-39.1-63.4-46.6-21.7-12-41.7-1.8-46.3 22.7-5 26.2 0 51.4 14.5 73.9 10.2 15.5 25.4 22.7 43.4 24 11.6.6 52.5 2.2 61.7-1 11.9-4.3 20.1-11.8 22.5-24.3zm205 20.8a5.22 5.22 0 0 0-8.3 2.4c-8 25.4-44.7 112.5-172.1 121.5-149.7 10.5 80.3 43.6 145.4-6.4 22.7-17.4 47.6-35 46.6-85.4-.4-10.1-4.9-26.69-11.6-32.1zm62-122.4c-.3-18.9-8.6-33.4-26-42.2-2.9-1.3-5-2.7-5.9-6.4A222.64 222.64 0 0 0 438.9 103c-1.1-1.5-3.5-3.2-2.2-5 8.5-11.5-.3-18-7-24.4Q321.4-31.11 177.4 13.09c-40.1 12.3-73.9 35.6-102 67.4-4 4.3-6.7 9.1-3 14.5 3 4 1.3 6.2-1 9.3C51.6 132 38.2 162.59 32.1 196c-.7 4.3-2.9 6-6.4 7.8-14.2 7-22.5 18.5-24.9 34L0 264.29v20.9c0 30.8 21 50.4 51.8 49 7.7-.3 11.7-4.3 12-11.5 2-77.5-2.4-95.4 3.7-125.8C92.1 72.39 234.3 5 345.3 65.39 411.4 102 445.7 159 447.6 234.79c.8 28.2 0 56.5 0 84.6 0 7 2.2 12.5 9.4 14.2 24.1 5 49.2-12 53.2-36.7 2.9-17.1 1-34.5 1-51.7zm-159.6 131.5c36.5 2.8 59.3-28.5 58.4-60.5-2.1-45.2-66.2-16.5-87.8-8-73.2 28.1-45 54.9-22.2 60.8z"></path></svg><span>سرور تیم&zwnj;اسپیک: ۵.۵۷.۳۵.۲:۹۰۱۳</span></button>
+        
+     
+
+      <a href="https://ble.ir/join/B8VmCRusDK" class="btn btn-connect" class="group/button inline-flex shrink-0 items-center justify-center border bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none hover:cursor-pointer focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 [&amp;_svg:not([class*='size-'])]:size-4 bg-primary [a]:hover:bg-primary/80 h-9 gap-1.5 has-data-[icon=inline-end]:pe-3 has-data-[icon=inline-start]:ps-3 rounded-2xl border-emerald-500 bg-linear-to-l from-emerald-700 to-emerald-600 px-8 py-6 text-white hover:opacity-90"><svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 512 512" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69 432.095 72.596c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"></path></svg><span> گروه و کانال بله</span></a>
+
+      <button id="toggleVideoBtn" class="btn btn-ghost">نمایش ویدیو</button>
+    </div>
+
+    
+
+    <div class="section-divider" style="margin-top: 48px;">
+      <div class="divider-diamond"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     ABOUT / STATS
+============================================================ -->
+<section class="about-section">
+  <div class="about-main-card reveal">
+    <h2>
+      سولزباز، خانه‌ای پر از چالش و هیجان برای<br />
+      <span class="highlight">دنیای سولزلایک</span>
+    </h2>
+    <p>
+      برای عاشقان Dark Souls، Elden Ring و تمام بازی‌های Souls-like ساخته شده؛ جایی برای دانلود مادها، تجربه‌های جدید و هر چیزی که از بازی‌های سولزلایک دوست داری.
+    </p>
+    <div class="about-actions">
+      <button href="./pishnahad.html" class="btn btn-gold btn-sm">پیشنهادات</button>
+      <button href="#featured" class="btn btn-ghost btn-sm">جزئی منتخب‌ها</button>
+    </div>
+  </div>
+
+  <div class="about-side">
+    <div class="stat-card reveal reveal-delay-1">
+      <div class="stat-number">+۱۲۰</div>
+      <div class="stat-label">مود آماده دانلود</div>
+      <div class="stat-sub">برای طرفداران بازی‌های سولزلایک</div>
+    </div>
+    <div class="stat-card reveal reveal-delay-2">
+      <div class="stat-label" style="font-size:1rem; color: var(--gold-light); margin-bottom: 8px;">بازی های آماده با اینترنت ملی</div>
+      <div class="stat-sub">بازی‌های جدید و آماده شده سولز برای اینترنت ملی</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     FEATURED PICKS
+============================================================ -->
+<section class="picks-section">
+  <div class="section-header reveal">
+    <h2 class="section-title">منتخب‌های سایت</h2>
+    <p class="section-sub">چند بخش مهم و جذاب برای شروع سریع</p>
+  </div>
+
+  <div class="picks-grid">
+    <!-- Card 1: Contact -->
+    <article class="pick-card reveal reveal-delay-1">
+      <div style="height:180px; background: linear-gradient(135deg, #0d1520 0%, #1a2535 100%); display:flex; align-items:center; justify-content:center; position:relative;">
+        <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 40%, rgba(26,100,180,0.2) 0%, transparent 60%);"></div>
+          <path d="M18 46C18 38.5 24.5 33 32 33C39.5 33 46 38.5 46 46" stroke="rgba(100,160,220,0.4)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="32" cy="22" r="8" fill="rgba(100,160,220,0.3)"/>
+          <path d="M44 16C48 16 52 19 52 24C52 29 48 32 44 32L40 36V32C36 32 32 29 32 24C32 19 36 16 44 16Z" fill="rgba(100,160,220,0.2)" stroke="rgba(100,160,220,0.5)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="pick-image-overlay">
+        <img src="./images/poshtibani.png" alt="بنر مادهای دارک سولز"> 
+      </div>
+      <div class="pick-badge">Contact Us</div>
+      <div class="pick-body">
+        <div class="pick-category">پشتیبانی</div>
+        <h3 class="pick-title">ارتباط با ما</h3>
+        <p class="pick-desc">برای رفع مشکلاتتون در این قسمت با افراد تیم ما در ارتباط باشید.</p>
+        <button class="pick-btn" onclick="window.location.href='https://soulsbaz.ir/admin.html'">
+          ارتباط با ما
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+
+    <!-- Card 2: Tutorials -->
+    <article class="pick-card reveal reveal-delay-2">
+      <div style="height:180px; background: linear-gradient(135deg, #0a1010 0%, #0d1d1a 100%); overflow:hidden; position:relative;">
+        <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, rgba(40,120,80,0.12) 0%, transparent 60%);"></div>
+        <img src="./1.png" alt="Gaming" style="width:100%; height:100%; object-fit:cover; opacity:0.4; filter: saturate(0.5) brightness(0.6);" />
+      </div>
+      <div class="pick-image-overlay">
+        <img src="./images/1.png" alt="بنر مادهای دارک سولز"> 
+      </div>
+      <div class="pick-badge">Tutorials</div>
+      <div class="pick-body">
+        <div class="pick-category">آموزش</div>
+        <h3 class="pick-title">آموزش ها</h3>
+        <p class="pick-desc">آموزش‌های آنلاین بازی کردن بازی‌های سولزلایک با اینترنت ملی.</p>
+        <button class="pick-btn" onclick="window.location.href='https://soulsbaz.ir/totorial.html'">
+          بیشتر بدانید
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+
+    <!-- Card 3: Mods -->
+    <article class="pick-card reveal reveal-delay-3">
+      <div style="height:180px; background: linear-gradient(135deg, #100a18 0%, #1a0d28 100%); overflow:hidden; position:relative;">
+        <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, rgba(120,40,180,0.1) 0%, transparent 60%);"></div>
+        <img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=400&q=60&auto=format" alt="Mods" style="width:100%; height:100%; object-fit:cover; opacity:0.35; filter: hue-rotate(260deg) saturate(0.6) brightness(0.5);" />
+      </div>
+      <div class="pick-image-overlay">
+        <img src="./images/2.png" alt="بنر مادهای دارک سولز"> 
+      </div>
+      <div class="pick-badge">Mods</div>
+      <div class="pick-body">
+        <div class="pick-category">دانلود</div>
+        <h3 class="pick-title">دانلود مادهای پرطرفدار</h3>
+        <p class="pick-desc">مجموعه‌ای از مادهای کاربردی و محبوب با دسترسی سریع و طراحی مدرن.</p>
+        <button class="pick-btn" onclick="window.location.href='https://soulsbaz.ir/modss.html'">
+          ورود به صفحه دانلود
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M3 7H11M7 3L11 7L7 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="donation-section" id="donations"> 
+        <div class="container donation-wrap"> 
+            <div class="donation-header"> 
+                <div> 
+                    <h2>حمایت از سولزباز</h2> 
+                    <p>با حمایت شما، سایت ما روز به روز بهتر میشه.</p> 
+                </div>                 
+                <a href="https://donofa.ir/Soulsbaz/" class="btn btn-primary">حمایت مالی</a> 
+            </div>             
+            <div class="donation-card"> 
+                <div class="donation-stats"> 
+                    <div class="donation-stat"> 
+                        <span class="label">مبلغ هدف</span> 
+                        <strong id="donation-target">500,000 تومان</strong> 
+                    </div>                     
+                    <div class="donation-stat"> 
+                        <span class="label">جمع&zwnj;آوری شده</span> 
+                        <strong id="donation-raised">224,999 تومان</strong> 
+                    </div>                     
+                    <div class="donation-stat"> 
+                        <span class="label">تعداد حامیان</span> 
+                        <strong id="donation-supporters-count">20 نفر</strong> 
+                    </div>                     
+                </div>                 
+                <div class="progress-block"> 
+                    <div class="progress-meta"> 
+                        <span>جمع آوری شده</span> 
+                        <span id="donation-progress-text">45%</span> 
+                    </div>                     
+                    <div class="progress-bar"> 
+                        <div class="progress-fill" id="donation-progress-fill" style="width: 45%;"></div>                         
+                    </div>                     
+                </div>                 
+                <div class="donation-grid"> 
+                    <div class="donation-recent"> 
+                        <h3>حامیان اخیر</h3> 
+                        <ul id="recent-supporters-list"> 
+                            <li>
+                                <span>sorena</span>
+                                <em>149,999 تومان</em>
+                            </li>                             
+                            <li>
+                                <span>shinigami</span>
+                                <em>275,000 تومان</em>
+                            </li>                             
+                            <li>
+                                <span>Radolf</span>
+                                <em>25,000 تومان</em>
+                            </li>                             
+                        </ul>                         
+                    </div>                     
+                    <div class="donation-info"> 
+                        <h3>هدف دونیت:</h3> 
+                        <p> 
+          تمدید هاست سایت SoulsBaz و دانلود ماد های بیشتر</p> 
+                                           
+                    </div>                     
+                </div>                 
+            </div>             
+        </div>         
+    </section>
+
+<div class="stat-card reveal reveal-delay-2">
+      <div class="stat-label" style="font-size:1rem; color: var(--gold-light); margin-bottom: 8px;"> درباره SoulsBaz </div>
+      <div class="stat-sub">          ما یک تیم کوچیک هستیم و برای کمک کردن به هموطنان و دوستامون این سایت رو درست کردیم که بتونیم تو این شرایط سخت یکم هم که شده دل هم رو شاد کنیم و با هم بخندیم و لذت ببریم.  :)  
+</div>
+    </div>
+
+    </div><!-- end mods-grid -->
+
+    <div class="mods-footer reveal">
+      <p class="mods-footer-text">One World. Endless Possibilities. Your Legend. Your Mods.</p>
+      <div class="mods-footer-diamond"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SITE FOOTER -->
+<footer class="site-footer">
+  <div class="site-footer-brand">SoulsBaz</div>
+  <p class="site-footer-copy">© 2024 SoulsBaz — تمام حقوق محفوظ است</p>
+</footer>
+
+
+<script src="../JS/HOME.js"> </script>
+</body>
+</html>

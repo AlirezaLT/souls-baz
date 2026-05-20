@@ -125,7 +125,7 @@
       content: '';
       position: absolute;
       inset: -1px;
-      border-radius: 60%;
+      border-radius: 50%;
       background: conic-gradient(from 0deg, transparent 60%, var(--gold-dim) 100%);
       animation: spin 8s linear infinite;
       opacity: 0.4;
@@ -137,7 +137,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       list-style: none;
     }
 
@@ -146,7 +146,7 @@
       padding: 6px 14px;
       font-size: 17PX;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       text-decoration: none;
       border-radius: var(--radius-sm);
       transition: var(--transition);

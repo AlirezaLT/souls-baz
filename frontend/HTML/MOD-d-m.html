@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" >
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,23 +23,25 @@
 <!-- ============================================================
      NAVIGATION
 ============================================================ -->
-  <nav class="navbar">
-  <a href="#" class="nav-logo">
+<nav class="navbar" dir="rtl">
+  
+  <ul class="nav-links">
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="downloads.html">دانلود مادها</a></li>
+    <li><a href="totorial.html">آموزش ها</a></li>
+    <li><a href="pishnahadat.html">پیشنهادات</a></li>
+    <li><a href="#feuthue">درباره ما</a></li>
+    <li><a href="admin.html">ارتباط با ما</a></li>
+  </ul>
+  <a href="index.html" class="nav-logo">
     <div class="nav-logo-icon">
+      <img src="../Photos/32x32.png">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
         <path d="M8 1L10.5 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H5.5L8 1Z" fill="#c9a84c" opacity="0.9"/>
       </svg>
     </div>
     SoulsBaz
   </a>
-  <ul class="nav-links">
-    <li><a href="#">خانه</a></li>
-    <li><a href="#">دانلود مادها</a></li>
-    <li><a href="#">آموزش ها</a></li>
-    <li><a href="#">پیشنهادات</a></li>
-    <li><a href="#">درباره ما</a></li>
-    <li><a href="#">ارتباط با ما</a></li>
-  </ul>
 </nav>
 
 <!-- ============================================================
@@ -83,24 +85,23 @@
       <!-- ── DESCRIPTION PANEL ── -->
       <div class="tab-panel active" id="tab-description">
 
-        <!-- Showcase Images -->
-        <div class="showcase-grid">
-          <div class="showcase-img">
-            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900&q=80&auto=format&fit=crop" alt="Showcase Main" loading="lazy" />
-            <div class="showcase-img-overlay"></div>
-            <div class="showcase-img-label">Main Showcase</div>
-          </div>
-          <div class="showcase-img">
-            <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=80&auto=format&fit=crop" alt="Showcase 2" loading="lazy" />
-            <div class="showcase-img-overlay"></div>
-            <div class="showcase-img-label">Combat System</div>
-          </div>
-          <div class="showcase-img">
-            <img src="https://images.unsplash.com/photo-1547036967-23d11aacaee0?w=600&q=80&auto=format&fit=crop" alt="Showcase 3" loading="lazy" />
-            <div class="showcase-img-overlay"></div>
-            <div class="showcase-img-label">World Design</div>
-          </div>
-        </div>
+<div class="showcase-container">
+  <div class="showcase-main">
+    <img id="mainShowcaseImg" src="../Photos/dark-souls-3-2017-ue-1920x1080.jpg" alt="Main Showcase" />
+    <div class="showcase-img-overlay"></div>
+  </div>
+  <div class="showcase-thumbnails">
+    <div class="showcase-thumb" data-img="../Photos/dark-souls-3-2017-ue-1920x1080.jpg">
+      <img src="../Photos/dark-souls-3-2017-ue-1920x1080.jpg" alt="Thumb 1" />
+    </div>
+    <div class="showcase-thumb" data-img="../Photos/dark-souls-3-dragon-4k-artwork-2q-1920x1080.jpg">
+      <img src="../Photos/dark-souls-3-dragon-4k-artwork-2q-1920x1080.jpg" />
+    </div>
+    <div class="showcase-thumb" data-img="../Photos/dark-souls-remastered-key-art-4k-p6-1920x1080.jpg">
+      <img src="../Photos/dark-souls-remastered-key-art-4k-p6-1920x1080.jpg" alt="Thumb 3" />
+    </div>
+  </div>
+</div>
 
         <!-- Overview -->
         <div class="desc-section">

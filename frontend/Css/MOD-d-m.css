@@ -135,7 +135,7 @@
     /* ============================================================
        NAVIGATION
     ============================================================ */
-    .navbar {
+     .navbar {
       position: fixed;
       top: 0; left: 0; right: 0;
       z-index: 1000;
@@ -200,7 +200,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       list-style: none;
     }
 
@@ -209,7 +209,7 @@
       padding: 6px 14px;
       font-size: 17PX;
       font-weight: 500;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       text-decoration: none;
       border-radius: var(--radius-sm);
       transition: var(--transition);
@@ -232,15 +232,15 @@
        PAGE WRAPPER
     ============================================================ */
     .page-wrapper {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 68px 24px 24px;
-    }
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 68px 24px 48px;  /* قبل: 68px 24px 24px → حالا 48px پایین */
+}
 
     /* ============================================================
        PAGE HEADER
@@ -302,7 +302,7 @@
       width: 100%;
       max-width: 1000px;
       flex: 1;
-      min-height: 300px;
+      min-height: 70vh;
       display: flex;
       flex-direction: column;
       background: rgba(14, 13, 16, 0.72);
@@ -403,61 +403,72 @@
     /* ============================================================
        DESCRIPTION TAB — IMAGE SHOWCASE
     ============================================================ */
-    .showcase-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .showcase-img {
-      position: relative;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid var(--border-card);
-      background: #0d0c0f;
-      cursor: pointer;
-      transition: var(--transition);
-    }
-    .showcase-img:first-child {
-      grid-column: 1 / -1;
-      height: 210px;
-    }
-    .showcase-img:not(:first-child) {
-      height: 130px;
-    }
-    .showcase-img:hover {
-      border-color: rgba(201,168,76,0.25);
-      box-shadow: 0 6px 30px rgba(0,0,0,0.6), 0 0 15px rgba(201,168,76,0.08);
-      transform: translateY(-2px);
-    }
-    .showcase-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
-      filter: brightness(0.82) saturate(0.85);
-    }
-    .showcase-img:hover img {
-      transform: scale(1.04);
-      filter: brightness(0.92) saturate(0.95);
-    }
-    .showcase-img-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(0,0,0,0.55) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .showcase-img-label {
-      position: absolute;
-      bottom: 10px; left: 12px;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-    }
+.showcase-container {
+  margin-bottom: 20px;
+}
 
-    /* Description content */
+.showcase-main {
+  position: relative;
+  width: 100%;
+  height: 380px;  
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-card);
+  margin-bottom: 12px;
+  background: #0d0c0f;
+}
+
+.showcase-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.showcase-main:hover img {
+  transform: scale(1.02);
+}
+
+.showcase-thumbnails {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.showcase-thumb {
+  flex: 1;
+  aspect-ratio: 25 / 10;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid var(--border-card);
+  transition: all 0.2s ease;
+  background: #0d0c0f;
+}
+
+.showcase-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.showcase-thumb:hover {
+  border-color: rgba(201,168,76,0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.showcase-thumb:hover img {
+  transform: scale(1.05);
+}
+
+
+.showcase-img-label {
+  display: none;
+}
+
+    
     .desc-section { margin-bottom: 22px; }
     .desc-section-title {
       font-size: 11px;

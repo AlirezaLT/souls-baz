@@ -141,3 +141,33 @@
 
     for (let i = 0; i < streakCount; i++) createStreak();
   })();
+
+ /* ── SHOWCASE GALLERY ── */
+(function initGallery() {
+  const mainImg = document.getElementById('mainShowcaseImg');
+  const thumbs = document.querySelectorAll('.showcase-thumb');
+
+  if (!mainImg || thumbs.length === 0) return;
+
+  // دریافت src تصویر اصلی از data-img اولین thumb (یا از خود تصویر)
+  const setMainImage = (imgUrl) => {
+    mainImg.src = imgUrl;
+  };
+
+  // افزودن رویداد کلیک به هر thumb
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      const largeUrl = thumb.getAttribute('data-img');
+      if (largeUrl) {
+        setMainImage(largeUrl);
+      }
+    });
+  });
+
+  // تنظیم تصویر پیش‌فرض = اولین thumb (اگر mainImg فعلی خالی نباشد، نیازی نیست)
+  const firstThumb = thumbs[0];
+  if (firstThumb && firstThumb.getAttribute('data-img')) {
+    // اگر می‌خواهید حتماً اولین عکس در ابتدا باشد (حتی اگر src اصلی متفاوت باشد)
+    // ولی در HTML ما قبلاً اولین عکس را به عنوان main قرار داده‌ایم، پس اختیاری است.
+  }
+})();

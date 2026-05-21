@@ -193,7 +193,7 @@
 (function initDonation() {
   var SDONATE = {
     goal: 500000,
-    collected: 244999,
+    collected: 224999,
     supporters: 20,
     currency: 'تومان',
     topSupporters: [

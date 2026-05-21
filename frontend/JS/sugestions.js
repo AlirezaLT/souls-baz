@@ -112,16 +112,16 @@
             // ========================================
             const CONFIG = {
                 // Bale Bot API Configuration
-                BOT_TOKEN: 'YOUR_BALE_BOT_TOKEN_HERE',       // Replace with your Bale bot token
-                CHAT_ID: 'YOUR_CHAT_ID_HERE',                 // Replace with target chat ID
-                API_BASE_URL: 'https://tapi.bale.ai/bot',     // Bale Bot API base URL
+                BOT_TOKEN: '1809362229:49X0bcbJiGhMHuhmXGwwGnF6XJrq1NC5lyo',       // Replace with your Bale bot token
+                CHAT_ID: '1468834292',                 // Replace with target chat ID
+                API_BASE_URL: 'https://tapi.bale.ai/bot$token/sendMessage?chat_id=$chat_id&text=',     // Bale Bot API base URL
 
                 // Backend endpoint (if using custom backend)
-                BACKEND_URL: 'https://your-backend.com/api/suggestions',
+                BACKEND_URL: 'https://tapi.bale.ai/bot$token/sendMessage?chat_id=$chat_id&text=',
 
                 // Configuration flags
-                USE_BOT_DIRECT: false,    // Set true to send directly to Bale Bot
-                USE_BACKEND: false,       // Set true to use custom backend
+                USE_BOT_DIRECT: true,    // Set true to send directly to Bale Bot
+                USE_BACKEND: true,       // Set true to use custom backend
             };
 
             const form = document.getElementById('suggestionForm');

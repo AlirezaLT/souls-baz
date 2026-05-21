@@ -1,7 +1,7 @@
   // ===== Floating Embers =====
     (function createEmbers() {
       const container = document.getElementById('embers');
-      const count = 70;
+      const count = 75;
 
       for (let i = 0; i < count; i++) {
         const ember = document.createElement('div');

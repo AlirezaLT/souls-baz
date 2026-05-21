@@ -493,8 +493,8 @@ color: var(--text-primary);
 .picks-section {
   position: relative;
   z-index: 2;
-  padding: 60px 40px 80px;
-  max-width: 1100px;
+  padding: 40px 40px 60px;
+  max-width: 1150px;
   margin: 0 auto;
 }
 .section-header {
@@ -505,17 +505,17 @@ color: var(--text-primary);
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 10px;
+  margin-bottom: 7px;
 }
 .section-sub {
   font-size: 0.8rem;
   color: var(--text-muted);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 .picks-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 30px;
 }
 .pick-card {
   background: var(--bg-card);
@@ -537,7 +537,7 @@ color: var(--text-primary);
   top: 12px;
   right: 12px;
   background: rgba(6,6,8,0.8);
-  border: 1px solid var(--border-gold);
+  border: 2px solid var(--border-gold);
   border-radius: 20px;
   padding: 3px 10px;
   font-size: 0.65rem;
@@ -588,7 +588,7 @@ color: var(--text-primary);
 .pick-btn:hover {
   background: var(--gold);
   color: #0a0800;
-  box-shadow: 0 4px 20px var(--gold-glow);
+  box-shadow: 0 5px 20px var(--gold-glow);
 }
 .pick-btn svg { flex-shrink: 0; }
 

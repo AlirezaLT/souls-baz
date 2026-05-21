@@ -23,8 +23,8 @@
     <li><a href="downloads.html">دانلود مادها</a></li>
     <li><a href="totorial.html">آموزش ها</a></li>
     <li><a href="pishnahadat.html">پیشنهادات</a></li>
-    <li><a href="#">درباره ما</a></li>
-    <li><a href="admin.html">ارتباط با ما</a></li>
+    <li><a href="#about">درباره ما</a></li>
+    <li><a href="#contact">ارتباط با ما</a></li>
   </ul>
   <a href="index.html" class="nav-logo">
     <div class="nav-logo-icon">
@@ -98,7 +98,7 @@
     </p>
     <div class="about-actions">
       <button class="btn btn-gold btn-sm" onclick="window.location.href='pishnahadat.html'">پیشنهادات</button>
-      <button class="btn btn-ghost btn-sm" onclick="document.querySelector('.picks-section').scrollIntoView({behavior:'smooth'})">جزئی از منتخب ها</button>
+      <button id="scrollToPicksBtn" class="btn btn-ghost btn-sm" onclick="document.querySelector('.picks-section').scrollIntoView({behavior:'smooth'})">جزئی از منتخب ها</button>
     </div>
   </div>
 
@@ -129,7 +129,7 @@
     <article class="pick-card reveal reveal-delay-2">
       <div style="height:180px; background: linear-gradient(135deg, #0a1010 0%, #0d1d1a 100%); overflow:hidden; position:relative;">
         <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, rgba(40,120,80,0.12) 0%, transparent 60%);"></div>
-        <img src="./1.png" alt="Gaming" style="width:100%; height:100%; object-fit:cover; opacity:0.4; filter: saturate(0.5) brightness(0.6);" />
+        <img src="../Photos/poshtibani.png" alt="Gaming" style="width:100%; height:100%; object-fit:cover; opacity:0.4; filter: saturate(0.5) brightness(0.6);" />
       </div>
       <div class="pick-badge">Tutorials</div>
       <div class="pick-body">
@@ -149,7 +149,7 @@
     <article class="pick-card reveal reveal-delay-3">
       <div style="height:180px; background: linear-gradient(135deg, #100a18 0%, #1a0d28 100%); overflow:hidden; position:relative;">
         <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, rgba(120,40,180,0.1) 0%, transparent 60%);"></div>
-<img src="https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?w=400&q=60&auto=format" alt="Mods" style="width:100%; height:100%; object-fit:cover; opacity:0.35; filter: hue-rotate(260deg) saturate(0.6) brightness(0.5);" />
+<img src="../Photos/a1.png" alt="Mods" style="width:100%; height:100%; object-fit:cover; opacity:0.35; filter: hue-rotate(260deg) saturate(0.6) brightness(0.5);" />
       </div>
       <div class="pick-badge">Mods</div>
       <div class="pick-body">
@@ -310,7 +310,7 @@
 <!-- ============================================================
      ADDITIONAL STATS & ABOUT
 ============================================================ -->
-<div class="stat-card reveal reveal-delay-2" style="max-width: 1000px; margin: 20px auto;">
+<div id="contact" class="stat-card reveal reveal-delay-2" style="max-width: 1000px; margin: 20px auto;">
   <div class="stat-label" style="font-size:1rem; color: var(--gold-light); margin-bottom: 8px;">ارتباط با SoulsBaz</div>
   <div class="stat-sub">
     جهت ارتباط با ما، از طریق لینک های زیر با ما در ارتباط باشید.<br>
@@ -324,7 +324,7 @@
   <div class="divider-diamond"></div>
 </div>
 
-<div class="stat-card reveal reveal-delay-2" style="max-width: 1000px; margin: 20px auto;">
+<div id="about" class="stat-card reveal reveal-delay-2" style="max-width: 1000px; margin: 20px auto;">
   <div class="stat-label" style="font-size:1rem; color: var(--gold-light); margin-bottom: 8px;">درباره SoulsBaz</div>
   <div class="stat-sub">
     ما یک تیم کوچیک هستیم و برای کمک کردن به هموطنان و دوستامون این سایت رو درست کردیم که بتونیم تو این شرایط سخت یکم هم که شده دل هم رو شاد کنیم و با هم بخندیم و لذت ببریم. :)

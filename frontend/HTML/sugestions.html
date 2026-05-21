@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoulsBaz — پیشنهادات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../Css/sugestions.css">
+</head>
+<body>
+
+    <!-- ========================================
+         ATMOSPHERIC BACKGROUND
+    ======================================== -->
+    <div class="atmosphere">
+        <div class="smoke-layer"></div>
+        <div class="smoke-layer"></div>
+        <div class="ember-glow"></div>
+    </div>
+    <canvas id="particleCanvas"></canvas>
+    <div class="vignette"></div>
+
+    <!-- Ambient floating runes -->
+    <div class="ambient-rune"></div>
+    <div class="ambient-rune"></div>
+    <div class="ambient-rune"></div>
+    <div class="ambient-rune"></div>
+
+    <!-- ========================================
+         NAVIGATION
+    ======================================== -->
+    <nav class="navbar" dir="rtl">
+  
+  <ul class="nav-links">
+    <li><a href="index.html">خانه</a></li>
+    <li><a href="downloads.html">دانلود مادها</a></li>
+    <li><a href="totorial.html">آموزش ها</a></li>
+    <li><a href="pishnahadat.html">پیشنهادات</a></li>
+    <!-- <li><a href="#feuthue">درباره ما</a></li> -->
+    <!-- <li><a href="admin.html">ارتباط با ما</a></li> -->
+  </ul>
+  <a href="index.html" class="nav-logo">
+    <div class="nav-logo-icon">
+      <img src="../Photos/32x32.png">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M8 1L10.5 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H5.5L8 1Z" fill="#c9a84c" opacity="0.9"/>
+      </svg>
+    </div>
+    SoulsBaz
+  </a>
+</nav>
+
+    <!-- ========================================
+         MAIN CONTENT
+    ======================================== -->
+    <main class="main-content">
+
+        <!-- Page Title -->
+        <div class="page-title">
+            <h1>ثبت پیشنهاد و بازخورد</h1>
+            <p>صدای شما، آتشی‌ست که این سرزمین را زنده نگه می‌دارد</p>
+            <div class="title-ornament">
+                <div class="line"></div>
+                <div class="diamond"></div>
+                <div class="line"></div>
+            </div>
+        </div>
+
+        <!-- Ornate Panel -->
+        <div class="panel-container">
+            <div class="panel">
+
+                <!-- 4 Ornate Corners -->
+                <div class="corner corner--tr">
+                    <div class="corner-blade"></div>
+                    <div class="corner-dot"></div>
+                    <div class="corner-ext"></div>
+                    <div class="corner-ext2"></div>
+                </div>
+                <div class="corner corner--tl">
+                    <div class="corner-blade"></div>
+                    <div class="corner-dot"></div>
+                    <div class="corner-ext"></div>
+                    <div class="corner-ext2"></div>
+                </div>
+                <div class="corner corner--br">
+                    <div class="corner-blade"></div>
+                    <div class="corner-dot"></div>
+                    <div class="corner-ext"></div>
+                    <div class="corner-ext2"></div>
+                </div>
+                <div class="corner corner--bl">
+                    <div class="corner-blade"></div>
+                    <div class="corner-dot"></div>
+                    <div class="corner-ext"></div>
+                    <div class="corner-ext2"></div>
+                </div>
+
+                <!-- Edge ornaments -->
+                <div class="edge-ornament edge-ornament--top"></div>
+                <div class="edge-ornament edge-ornament--bottom"></div>
+
+                <!-- FORM -->
+                <form id="suggestionForm" novalidate>
+
+                    <!-- Username -->
+                    <div class="form-group">
+                        <label class="form-label" for="username">
+                            <span class="label-icon">◆</span>
+                            نام کاربری
+                        </label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            class="form-input" 
+                            placeholder="نام یا نام کاربری خود را وارد کنید..."
+                            autocomplete="username"
+                            required
+                        >
+                        <div class="input-glow"></div>
+                        <div class="field-error" id="usernameError">لطفاً نام کاربری خود را وارد کنید</div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label class="form-label" for="phone">
+                            <span class="label-icon">◆</span>
+                            شماره تماس
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="phone" 
+                            class="form-input" 
+                            placeholder="شماره تلفن همراه خود را وارد کنید..."
+                            autocomplete="tel"
+                            dir="ltr"
+                            style="text-align: right;"
+                            required
+                        >
+                        <div class="input-glow"></div>
+                        <div class="field-error" id="phoneError">لطفاً شماره تماس معتبر وارد کنید</div>
+                    </div>
+
+                    <!-- Description / Suggestion -->
+                    <div class="form-group">
+                        <label class="form-label" for="description">
+                            <span class="label-icon">◆</span>
+                            توضیحات و پیشنهاد
+                        </label>
+                        <textarea 
+                            id="description" 
+                            class="form-textarea" 
+                            placeholder="پیشنهاد، بازخورد یا هر پیامی که می‌خواهید با تیم SoulsBaz در میان بگذارید..."
+                            required
+                        ></textarea>
+                        <div class="input-glow"></div>
+                        <div class="field-error" id="descriptionError">لطفاً پیام خود را وارد کنید</div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="btn-container">
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span class="btn-corner btn-corner--tr"></span>
+                            <span class="btn-corner btn-corner--tl"></span>
+                            <span class="btn-corner btn-corner--br"></span>
+                            <span class="btn-corner btn-corner--bl"></span>
+                            <span class="btn-text">ارسال به ربات SoulsBaz</span>
+                            <div class="btn-spinner"></div>
+                        </button>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <span class="success-icon">✦</span>
+                        <p>با تشکر از ارسال پیشنهاد شما. پیام شما با موفقیت به ربات SoulsBaz ارسال شد و افراد تیم SoulsBaz پیگیری می‌کنند.</p>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div class="error-message" id="errorMessage">
+                        <p>خطایی رخ داده است. لطفاً دوباره تلاش کنید.</p>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- Bottom Quote -->
+        <div class="bottom-quote">
+            <div class="quote-ornament">
+                <div class="line"></div>
+                <div class="dot"></div>
+                <div class="line"></div>
+            </div>
+            <blockquote>
+                «در سرزمینی که خاکستر بر تاج پادشاهان نشسته، تنها آتشِ اراده است که از خاموشی سر باز می‌زند. ما خاکستریم، اما هنوز می‌سوزیم.»
+            </blockquote>
+            <div class="quote-source">— از نوشته‌های گمشدهٔ سرزمین خاکستر</div>
+        </div>
+
+    </main>
+
+    <script src="../JS/sugestions.js"></script>
+
+</body>
+</html>

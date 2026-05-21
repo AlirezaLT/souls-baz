@@ -12,19 +12,19 @@
   window.addEventListener('resize', resizeCanvas);
 
   var particles = [];
-  var PARTICLE_COUNT = 60;
+  var PARTICLE_COUNT = 75;
 
   function Particle(initial) {
     this.reset = function(initial) {
       this.x = Math.random() * canvas.width;
       this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
-      this.size = Math.random() * 1.5 + 0.3;
-      this.speedY = -(Math.random() * 0.4 + 0.1);
-      this.speedX = (Math.random() - 0.5) * 0.2;
+      this.size = Math.random() * 4 + 0.3;
+      this.speedY = -(Math.random() * 0.9 + 0.1);
+      this.speedX = (Math.random() - 0.6) * 0.2;
       this.opacity = 0;
-      this.maxOpacity = Math.random() * 0.5 + 0.1;
+      this.maxOpacity = Math.random() * 0.7 + 0.1;
       this.life = 0;
-      this.maxLife = Math.random() * 400 + 200;
+      this.maxLife = Math.random() * 500 + 200;
     };
     this.reset(initial !== undefined ? initial : true);
     this.update = function() {
@@ -40,9 +40,9 @@
     this.draw = function() {
       ctx.save();
       ctx.globalAlpha = this.opacity;
-      ctx.fillStyle = '#c9a84c';
+      ctx.fillStyle = '#c94c4c';
       ctx.shadowBlur = 4;
-      ctx.shadowColor = '#c9a84c';
+      ctx.shadowColor = '#c9864c';
       ctx.beginPath();
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fill();
@@ -76,8 +76,8 @@
   });
 
   function animateCursor() {
-    glowX += (mouseX - glowX) * 0.08;
-    glowY += (mouseY - glowY) * 0.08;
+    glowX += (mouseX - glowX) * 0.09;
+    glowY += (mouseY - glowY) * 0.09;
     cursorGlow.style.left = glowX + 'px';
     cursorGlow.style.top = glowY + 'px';
     requestAnimationFrame(animateCursor);
@@ -189,7 +189,7 @@
   });
 })();
 
-/* ---- DONATION PANEL (کاملاً اصلاح شده بدون خطای نحوی) ---- */
+/* ---- DONATION PANEL ---- */
 (function initDonation() {
   var SDONATE = {
     goal: 500000,
@@ -350,5 +350,54 @@
     document.addEventListener('DOMContentLoaded', boot);
   } else {
     boot();
+  }
+})();
+
+
+(function initSmoothScroll() {
+  var btn = document.getElementById('scrollToPicksBtn');
+  if (!btn) return;
+  var targetSection = document.querySelector('.picks-section');
+  if (!targetSection) return;
+
+  btn.addEventListener('click', function(e) {
+    e.preventDefault();
+    targetSection.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+})();
+
+
+(function initNavSmoothScroll() {
+  var aboutLink = document.querySelector('a[href="#about"]');
+  var contactLink = document.querySelector('a[href="#contact"]');
+  var aboutSection = document.getElementById('about');
+  var contactSection = document.getElementById('contact');
+
+  function smoothScrollToElement(element) {
+    if (!element) return;
+    var navbar = document.querySelector('.navbar');
+    var navbarHeight = navbar ? navbar.offsetHeight : 70;
+    var elementPosition = element.getBoundingClientRect().top + window.pageYOffset;
+    var offsetPosition = elementPosition - navbarHeight - 10;
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: 'smooth'
+    });
+  }
+
+  if (aboutLink && aboutSection) {
+    aboutLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      smoothScrollToElement(aboutSection);
+    });
+  }
+  if (contactLink && contactSection) {
+    contactLink.addEventListener('click', function(e) {
+      e.preventDefault();
+      smoothScrollToElement(contactSection);
+    });
   }
 })();

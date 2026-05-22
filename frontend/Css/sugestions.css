@@ -81,8 +81,8 @@
             width: 140%;
             height: 45%;
             background: radial-gradient(ellipse at center bottom,
-                rgba(201, 120, 30, 0.12) 0%,
-                rgba(180, 90, 20, 0.07) 30%,
+                rgba(201, 120, 30, 0.20) 0%,
+                rgba(202, 40, 16, 0.07) 30%,
                 rgba(120, 50, 10, 0.03) 55%,
                 transparent 75%
             );
@@ -1231,3 +1231,60 @@
             height: auto;
             margin-top: 6px;
         }
+
+        @media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 6px 14px;
+    gap: 8px;
+  }
+  .nav-logo {
+    order: 1;
+    margin: 0;
+  }
+  .nav-links {
+    order: 2;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    justify-content: flex-start;
+    gap: 0px;
+    padding: 2px 0 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    direction: rtl;
+  }
+  .nav-links a {
+    display: inline-block;
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .nav-links a::after {
+    bottom: 0;
+  }
+  .nav-links a:hover::after {
+    left: 12px;
+    right: 12px;
+  }
+  .nav-links a:active {
+    color: var(--gold);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 6px 12px;
+  }
+  .nav-logo {
+    font-size: 0.9rem;
+  }
+  .nav-logo-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .nav-links a {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}

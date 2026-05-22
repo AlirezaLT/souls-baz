@@ -9,15 +9,13 @@
 </head>
 <body>
 
-<!-- CURSOR GLOW -->
+
 <div id="cursor-glow"></div>
 
-<!-- AMBIENT CANVAS -->
+
 <canvas id="ambient-canvas"></canvas>
 
-<!-- ============================================================
-     NAVIGATION
-============================================================ -->
+
 <nav class="navbar" dir="rtl">
   <ul class="nav-links">
     <li><a href="index.html">خانه</a></li>
@@ -38,9 +36,7 @@
   </a>
 </nav>
 
-<!-- ============================================================
-     HERO
-============================================================ -->
+
 <section class="hero">
   <div class="hero-bg"></div>
   <video class="hero-video" autoplay muted loop playsinline>
@@ -85,9 +81,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     ABOUT / STATS
-============================================================ -->
+
 <section class="about-section">
   <div class="about-main-card reveal">
     <h2>
@@ -116,9 +110,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     FEATURED PICKS
-============================================================ -->
+
 <section class="picks-section">
   <div class="section-header reveal">
     <h2 class="section-title">منتخب‌های سایت</h2>
@@ -126,7 +118,8 @@
   </div>
 
   <div class="picks-grid">
-    <!-- Card 1: Tutorials -->
+ 
+
     <article class="pick-card reveal reveal-delay-2">
       <div style="height:180px; background: linear-gradient(135deg, #0a1010 0%, #0d1d1a 100%); overflow:hidden; position:relative;">
         <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, rgba(40,120,80,0.12) 0%, transparent 60%);"></div>
@@ -146,7 +139,7 @@
       </div>
     </article>
 
-    <!-- Card 2: Mods -->
+
     <article class="pick-card reveal reveal-delay-3">
       <div style="height:180px; background: linear-gradient(135deg, #100a18 0%, #1a0d28 100%); overflow:hidden; position:relative;">
         <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, rgba(120,40,180,0.1) 0%, transparent 60%);"></div>
@@ -166,7 +159,7 @@
       </div>
     </article>
 
-     <!-- Card 3: tutorials -->
+     
     <article class="pick-card reveal reveal-delay-3">
       <div style="height:180px; background: linear-gradient(135deg, #100a18 0%, #1a0d28 100%); overflow:hidden; position:relative;">
         <div style="position:absolute; inset:0; background: radial-gradient(circle at 50% 50%, rgba(120,40,180,0.1) 0%, transparent 60%);"></div>
@@ -194,9 +187,7 @@
   </div>
 </section>
 
-<!-- ============================================================
-     DONATION PANEL (sdonate)
-============================================================ -->
+
 <section class="sdonate-root" aria-label="Sacred Offering — Donation Panel">
   <div class="sdonate-fog sdonate-fog--1" aria-hidden="true"></div>
   <div class="sdonate-fog sdonate-fog--2" aria-hidden="true"></div>
@@ -232,9 +223,17 @@
     <div class="sdonate-edge sdonate-edge--right" aria-hidden="true"><div class="sdonate-edge__pip--v"></div></div>
 
     <div class="sdonate-panel__inner">
-      <!-- <div>
-        <input type="button" class="Donation-btn" href="">
-      </div> -->
+
+      <div class="donate-button-wrapper" style="text-align: center; margin-top: 24px;">
+  <a href="#" class="btn btn-gold" style="display: inline-flex; width: auto; padding: 12px 32px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin-left: 8px;">
+      <path d="M12 2L15 9H22L16 14L19 21L12 16.5L5 21L8 14L2 9H9L12 2Z" fill="currentColor" stroke="none"/>
+    </svg>
+    kindle مون نمی کنی?
+  </a>
+  <p style="font-size: 0.7rem; color: var(--text-muted); margin-top: 10px;">با حمایت شما، این اتش  را زنده نگه می‌داریم</p>
+</div>
+
       <div class="sdonate-progress-zone">
         <div class="sdonate-progress-header">
           <div class="sdonate-progress-header__left">
@@ -290,26 +289,46 @@
             <span class="sdonate-half-header__line" aria-hidden="true"></span>
           </div>
           <div class="sdonate-treasury">
-            <div class="sdonate-treasurystat sdonate-treasurystat--primary">
-              <div class="sdonate-treasury__stat-inner">
-                <span class="sdonate-treasury__label">جمع آوری شده</span><br>
-                <span class="sdonate-treasuryvalue sdonate-treasuryvalue--gold" id="sdonate-collected"></span>
-              </div>
-              <div class="sdonate-treasury__stat-flare" aria-hidden="true"></div>
-            </div>
-            <div class="sdonate-treasury__row">
-              <div class="sdonate-treasurystat sdonate-treasurystat--sm">
-                <span class="sdonate-treasury__label">هدف دونیت</span><br>
-                <span class="sdonate-treasury__value" id="sdonate-goal"></span>
-              </div>
-              <div class="sdonate-treasury__sep" aria-hidden="true">
-                <svg viewBox="0 0 6 36" fill="none"><line x1="3" y1="0" x2="3" y2="36" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/><circle cx="3" cy="18" r="1.5" fill="#c9a84c" opacity="0.5"/></svg>
-              </div>
-              <div class="sdonate-treasurystat sdonate-treasurystat--sm">
-                <span class="sdonate-treasury__label">باقی مانده</span><br>
-                <span class="sdonate-treasuryvalue sdonate-treasuryvalue--dim" id="sdonate-remaining"></span>
-              </div>
+  
+
+  <div class="sdonate-treasury__row">
+    <div class="sdonate-treasurystat sdonate-treasurystat--half">
+      <div class="sdonate-treasury__stat-inner">
+        <span class="sdonate-treasury__label">جمع آوری شده</span>
+        <span class="sdonate-treasuryvalue sdonate-treasuryvalue--gold" id="sdonate-collected"></span>
+      </div>
+    </div>
+    <div class="sdonate-treasurystat sdonate-treasurystat--half">
+      <div class="sdonate-treasury__stat-inner">
+        <span class="sdonate-treasury__label">باقی مانده</span>
+        <span class="sdonate-treasuryvalue sdonate-treasuryvalue--dim" id="sdonate-remaining"></span>
+      </div>
+    </div>
+  </div>
+
+
+
+  <div class="sdonate-treasurystat sdonate-treasurystat--full">
+    <div class="sdonate-treasury__stat-inner">
+      <span class="sdonate-treasury__label">هدف دونیت</span>
+      <span class="sdonate-treasury__value" id="sdonate-goal"></span>
+    </div>
+  </div>
+
+ 
+
+  <div class="sdonate-treasury__footer">
+    <div class="sdonate-treasury__souls">
+      <svg class="sdonate-treasury__souls-icon" viewBox="0 0 20 20" fill="none">
+        <path d="M10 1 L11.2 8.8 L19 10 L11.2 11.2 L10 19 L8.8 11.2 L1 10 L8.8 8.8 Z" fill="#c9a84c" opacity="0.7"/>
+      </svg>
+      <span class="sdonate-treasury__souls-count" id="sdonate-supporters"></span>
+      <span class="sdonate-treasury__souls-label">ارواح وفادار</span>
+    </div>
+  </div>
+</div>
                            
+
 
             </div>
                          
@@ -341,9 +360,8 @@
   </div>
 </section>
 
-<!-- ============================================================
-     ADDITIONAL STATS & ABOUT
-============================================================ -->
+
+
 <div id="contact" class="stat-card reveal reveal-delay-2" style="max-width: 1000px; margin: 20px auto;">
   <div class="stat-label" style="font-size:1rem; color: var(--gold-light); margin-bottom: 8px;">ارتباط با SoulsBaz</div>
   <div class="stat-sub">
@@ -354,9 +372,11 @@
   </div>
 </div>
 
+
 <div class="section-divider" style="margin-top: 20px;">
   <div class="divider-diamond"></div>
 </div>
+
 
 <div id="about" class="stat-card reveal reveal-delay-2" style="max-width: 1000px; margin: 20px auto;">
   <div class="stat-label" style="font-size:1rem; color: var(--gold-light); margin-bottom: 8px;">درباره SoulsBaz</div>
@@ -370,7 +390,8 @@
   <div class="mods-footer-diamond"></div>
 </div>
 
-<!-- SITE FOOTER -->
+
+
 <footer class="site-footer">
   <div class="site-footer-brand">SoulsBaz</div>
   <p class="site-footer-copy">© 2026 SoulsBaz — تمام حقوق محفوظ است</p>

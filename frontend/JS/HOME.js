@@ -1,4 +1,3 @@
-/* ---- AMBIENT CANVAS (Gold Dust Particles) ---- */
 (function initAmbient() {
   var canvas = document.getElementById('ambient-canvas');
   if (!canvas) return;
@@ -63,7 +62,7 @@
   drawAmbient();
 })();
 
-/* ---- CURSOR GLOW ---- */
+
 (function initCursorGlow() {
   var cursorGlow = document.getElementById('cursor-glow');
   if (!cursorGlow) return;
@@ -85,7 +84,7 @@
   animateCursor();
 })();
 
-/* ---- SCROLL REVEAL ---- */
+
 (function initScrollReveal() {
   var revealEls = document.querySelectorAll('.reveal');
   if (revealEls.length === 0) return;
@@ -100,7 +99,7 @@
   for (var i = 0; i < revealEls.length; i++) observer.observe(revealEls[i]);
 })();
 
-/* ---- MOD CARD PARALLAX TILT ---- */
+
 (function initModCards() {
   var modCards = document.querySelectorAll('.mod-card');
   for (var i = 0; i < modCards.length; i++) {
@@ -117,7 +116,7 @@
   }
 })();
 
-/* ---- PICK CARD HOVER TILT ---- */
+
 (function initPickCards() {
   var pickCards = document.querySelectorAll('.pick-card');
   for (var i = 0; i < pickCards.length; i++) {
@@ -134,7 +133,7 @@
   }
 })();
 
-/* ---- NAVBAR SCROLL EFFECT ---- */
+
 (function initNavbar() {
   var navbar = document.querySelector('.navbar');
   if (!navbar) return;
@@ -147,7 +146,7 @@
   });
 })();
 
-/* ---- BUTTON RIPPLE EFFECT ---- */
+
 (function initRipple() {
   var buttons = document.querySelectorAll('.btn, .pick-btn');
   for (var i = 0; i < buttons.length; i++) {
@@ -171,7 +170,7 @@
   }
 })();
 
-/* ---- VIDEO TOGGLE ---- */
+
 (function initVideoToggle() {
   var toggleBtn = document.getElementById('toggleVideoBtn');
   var heroVideo = document.querySelector('.hero-video');
@@ -189,7 +188,7 @@
   });
 })();
 
-/* ---- DONATION PANEL ---- */
+
 (function initDonation() {
   var SDONATE = {
     goal: 500000,
@@ -307,7 +306,7 @@
         (function() {
           var e = document.createElement('div');
           e.className = 'sdonate-ember';
-          var x = Math.random() * fillW;
+          var x = fillW - Math.random() * fillW;
           var dur = 1100 + Math.random() * 900;
           var del = Math.random() * 300;
           var drft = (Math.random() - 0.5) * 14;

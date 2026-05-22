@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoulsMods — The Tarnished Archive</title>
+  <link rel="stylesheet" type="text/css" href="../../Css/DownLoads/MAIN-MOD-D.CSS">
+</head>
+<body>
+
+  <!-- LIVE BACKGROUND CANVAS -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-vignette"></div>
+  <div class="bg-grain"></div>
+
+  <div class="page-wrapper">
+
+    <!-- NAVIGATION (همان ساختار قبلی، فقط کلاس navbar اضافه) -->
+    <nav class="navbar" dir="rtl">
+      <ul class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="downloads.html">دانلود مادها</a></li>
+        <li><a href="totorial.html">آموزش ها</a></li>
+        <li><a href="pishnahadat.html">پیشنهادات</a></li>
+      </ul>
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <img src="../../Photos/32x32.png" alt="logo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1L10.5 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H5.5L8 1Z" fill="#c9a84c" opacity="0.9"/>
+          </svg>
+        </div>
+        SoulsBaz
+      </a>
+    </nav>
+
+    <main class="main-content" role="main">
+      <div class="glass-panel" role="region" aria-label="Mod browser">
+        <div class="corner-bl" aria-hidden="true"></div>
+        <div class="corner-br" aria-hidden="true"></div>
+
+        <header class="panel-header">
+          <div class="panel-header-left">
+            <div class="panel-title-row">
+              <div class="panel-ornament" aria-hidden="true">
+                <span></span>
+                <svg viewBox="0 0 10 10"><polygon points="5,0 10,10 0,10"/></svg>
+                <span></span>
+              </div>
+              <h1 class="panel-title">Tarnished Mod Archive</h1>
+              <div class="panel-ornament" aria-hidden="true">
+                <span style="background: linear-gradient(90deg, var(--gold-dim), transparent);"></span>
+                <svg viewBox="0 0 10 10"><polygon points="5,10 10,0 0,0"/></svg>
+                <span style="background: linear-gradient(90deg, transparent, var(--gold-dim));"></span>
+              </div>
+            </div>
+            <!-- <p class="panel-subtitle">Curated modifications for the Lands Between and beyond</p> -->
+          </div>
+
+          <div class="panel-header-right">
+            <div class="filter-tabs" role="tablist" aria-label="Filter mods">
+              <button class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="overhaul">Overhaul</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="gameplay">Gameplay</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="visual">Visual</button>
+            </div>
+            <select class="sort-select" aria-label="Sort mods">
+              <option>Most Downloaded</option>
+              <option>Highest Rated</option>
+              <option>Newest</option>
+              <option>Most Endorsed</option>
+            </select>
+            <div class="mod-count-badge"><strong id="mod-count">16</strong> Mods</div>
+          </div>
+        </header>
+
+        <div class="panel-scroll" id="panel-scroll" tabindex="0" role="feed" aria-label="Mod listings">
+          <div class="mod-grid" id="mod-grid"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../JS/DownLoads/MAIN-MOD-D.JS"></script>
+</body>
+</html>

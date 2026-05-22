@@ -359,3 +359,52 @@
             ParticleSystem.init();
             FormHandler.init();
         });
+        document.getElementById('suggestionForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('username').value || 'ناشناس';
+    const phone = document.getElementById('phone').value || 'ندارد';
+    const msg = document.getElementById('description').value.trim();
+    
+    if(!msg) {
+        alert('⚠️ لطفاً پیام خود را وارد کنید!');
+        return;
+    }
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const originalText = btnText.textContent;
+    btnText.textContent = 'در حال ارسال...';
+    submitBtn.disabled = true;
+    
+    try {
+        const res = await fetch('send.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({name, phone, message: msg})
+        });
+        
+        const data = await res.json();
+        
+        if(res.ok && data.status === 'OK') {
+            document.getElementById('successMessage').style.display = 'flex';
+            document.getElementById('username').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('description').value = '';
+            
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        } else {
+            throw new Error('خطا در ارسال');
+        }
+    } catch(e) {
+        document.getElementById('errorMessage').style.display = 'flex';
+        setTimeout(() => {
+            document.getElementById('errorMessage').style.display = 'none';
+        }, 5000);
+    } finally {
+        btnText.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+});

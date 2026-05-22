@@ -1,7 +1,4 @@
-    /* ============================================================
-       ROOT & RESET
-    ============================================================ */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --gold: #c9a84c;
@@ -28,9 +25,7 @@
       color: var(--text-primary);
     }
 
-    /* ============================================================
-       CUSTOM SCROLLBAR
-    ============================================================ */
+
     ::-webkit-scrollbar { width: 5px; }
     ::-webkit-scrollbar-track { background: rgba(0,0,0,0.3); border-radius: 10px; }
     ::-webkit-scrollbar-thumb {
@@ -40,9 +35,7 @@
     }
     ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, var(--gold), var(--gold-light)); }
 
-    /* ============================================================
-       LIVE ANIMATED BACKGROUND
-    ============================================================ */
+
     .bg-scene {
       position: fixed;
       inset: 0;
@@ -51,7 +44,7 @@
       background: radial-gradient(ellipse 80% 60% at 50% 100%, #1a1408 0%, #0a0a0c 60%);
     }
 
-    /* Fog layers moving bottom → top */
+
     .fog-layer {
       position: absolute;
       width: 200%;
@@ -97,7 +90,7 @@
       100% { transform: translateY(-120vh) scaleX(1.15); opacity: 0; }
     }
 
-    /* Cinematic vignette */
+
     .bg-vignette {
       position: absolute;
       inset: 0;
@@ -109,7 +102,7 @@
       pointer-events: none;
     }
 
-    /* Light streak */
+
     .light-streak {
       position: absolute;
       width: 2px;
@@ -124,7 +117,6 @@
       100% { transform: translateY(-10vh); opacity: 0; }
     }
 
-    /* Canvas for particles */
     #particle-canvas {
       position: absolute;
       inset: 0;
@@ -132,9 +124,7 @@
       opacity: 0.7;
     }
 
-    /* ============================================================
-       NAVIGATION
-    ============================================================ */
+
      .navbar {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -228,9 +218,7 @@
     .nav-links a:hover { color: var(--gold); }
     .nav-links a:hover::after { left: 14px; right: 14px; }
 
-    /* ============================================================
-       PAGE WRAPPER
-    ============================================================ */
+
     .page-wrapper {
   position: fixed;
   inset: 0;
@@ -239,12 +227,10 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 68px 24px 48px;  /* قبل: 68px 24px 24px → حالا 48px پایین */
+  padding: 68px 24px 48px; 
 }
 
-    /* ============================================================
-       PAGE HEADER
-    ============================================================ */
+
     .page-header {
       text-align: center;
       margin-bottom: 22px;
@@ -295,9 +281,7 @@
       color: var(--text-muted);
     }
 
-    /* ============================================================
-       MAIN GLASS PANEL
-    ============================================================ */
+
     .glass-panel {
       width: 100%;
       max-width: 1000px;
@@ -326,9 +310,7 @@
       pointer-events: none;
     }
 
-    /* ============================================================
-       TAB SYSTEM
-    ============================================================ */
+
     .tab-bar {
       display: flex;
       align-items: stretch;
@@ -376,7 +358,6 @@
     }
     .tab-btn.active .tab-icon { opacity: 1; }
 
-    /* Tab content container */
     .tab-content {
       flex: 1;
       min-height: 0;
@@ -400,9 +381,7 @@
       pointer-events: all;
     }
 
-    /* ============================================================
-       DESCRIPTION TAB — IMAGE SHOWCASE
-    ============================================================ */
+
 .showcase-container {
   margin-bottom: 20px;
 }
@@ -568,9 +547,6 @@
       flex-shrink: 0;
     }
 
-    /* ============================================================
-       DOWNLOAD TAB — CARDS
-    ============================================================ */
     .download-list {
       display: flex;
       flex-direction: column;
@@ -746,7 +722,7 @@
     }
     .dl-btn:hover svg { fill: #0a0a0c; }
 
-    /* Download progress flash */
+
     @keyframes dlFlash {
       0%   { box-shadow: 0 0 0 0 rgba(201,168,76,0.5); }
       50%  { box-shadow: 0 0 0 8px rgba(201,168,76,0); }
@@ -754,9 +730,7 @@
     }
     .dl-btn.downloading { animation: dlFlash 0.6s ease; }
 
-    /* ============================================================
-       FOOTER / PANEL BOTTOM
-    ============================================================ */
+
     .panel-footer {
       flex-shrink: 0;
       border-top: 1px solid var(--border-subtle);
@@ -791,17 +765,147 @@
       font-style: italic;
     }
 
-    /* ============================================================
-       RESPONSIVE
-    ============================================================ */
-    @media (max-width: 600px) {
-      .page-wrapper { padding: 60px 12px 12px; }
-      .glass-panel { border-radius: 10px; }
-      .tab-bar { padding: 0 14px; }
-      .tab-panel { padding: 16px 14px; }
-      .showcase-grid { grid-template-columns: 1fr; }
-      .showcase-img:first-child { height: 160px; }
-      .dl-card { padding: 12px 12px; }
-      .dl-card-meta { gap: 8px; }
-      .nav-links { display: none; }
-    }
+
+
+@media (max-width: 600px) {
+  .tab-panel {
+    padding: 16px 12px;
+  }
+
+
+  .dl-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    max-height: none; 
+  }
+
+
+  .dl-card-icon {
+    width: 32px;
+    height: 32px;
+  }
+  .dl-card-icon svg {
+    width: 14px;
+    height: 14px;
+  }
+
+
+  .dl-card-info {
+    width: 100%;
+  }
+  .dl-card-name {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+  .dl-card-meta {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dl-meta-item {
+    font-size: 9px;
+  }
+
+
+  .dl-card-right {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .dl-size {
+    font-size: 11px;
+  }
+  .dl-size span {
+    font-size: 8px;
+  }
+  .dl-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .dl-btn svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .download-section-title {
+    font-size: 9px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+}
+
+
+@media (max-width: 400px) {
+  .dl-card-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .dl-badge {
+    font-size: 8px;
+    padding: 2px 6px;
+  }
+  .dl-meta-item {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 8px 16px;
+    gap: 8px;
+  }
+  .nav-logo {
+    order: 1;
+    margin: 0;
+  }
+  .nav-links {
+    order: 2;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 4px 0 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    direction: rtl;
+  }
+  .nav-links a {
+    display: inline-block;
+    font-size: 13px;
+    padding: 6px 12px;
+  }
+  .nav-links a::after {
+    bottom: 0;
+  }
+  .nav-links a:hover::after {
+    left: 12px;
+    right: 12px;
+  }
+  .nav-links a:active {
+    color: var(--gold);
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 6px 12px;
+  }
+  .nav-logo {
+    font-size: 0.9rem;
+  }
+  .nav-logo-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .nav-links a {
+    font-size: 11px;
+    padding: 4px 10px;
+  }
+}

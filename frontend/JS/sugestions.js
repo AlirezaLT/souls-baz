@@ -20,15 +20,15 @@
 
                 reset() {
                     this.x = Math.random() * width;
-                    this.y = height + Math.random() * 100;
-                    this.size = Math.random() * 2.5 + 0.5;
-                    this.speedY = -(Math.random() * 0.8 + 0.2);
-                    this.speedX = (Math.random() - 0.5) * 0.3;
-                    this.opacity = Math.random() * 0.5 + 0.1;
-                    this.fadeRate = Math.random() * 0.002 + 0.001;
+                    this.y = height + Math.random() * 200;
+                    this.size = Math.random() * 4 + 0.5;
+                    this.speedY = -(Math.random() * 0.9 + 0.2);
+                    this.speedX = (Math.random() - 0.7) * 0.3;
+                    this.opacity = Math.random() * 0.8 + 0.1;
+                    this.fadeRate = Math.random() * 0.005 + 0.001;
                     this.wobble = Math.random() * Math.PI * 2;
-                    this.wobbleSpeed = Math.random() * 0.02 + 0.005;
-                    this.wobbleAmp = Math.random() * 0.5 + 0.1;
+                    this.wobbleSpeed = Math.random() * 0.04 + 0.005;
+                    this.wobbleAmp = Math.random() * 0.7 + 0.1;
 
                     // Color variation: orange embers, golden ash, warm dust
                     const colorType = Math.random();
@@ -359,3 +359,52 @@
             ParticleSystem.init();
             FormHandler.init();
         });
+        document.getElementById('suggestionForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    const name = document.getElementById('username').value || 'ناشناس';
+    const phone = document.getElementById('phone').value || 'ندارد';
+    const msg = document.getElementById('description').value.trim();
+    
+    if(!msg) {
+        alert('⚠️ لطفاً پیام خود را وارد کنید!');
+        return;
+    }
+    
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const originalText = btnText.textContent;
+    btnText.textContent = 'در حال ارسال...';
+    submitBtn.disabled = true;
+    
+    try {
+        const res = await fetch('send.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({name, phone, message: msg})
+        });
+        
+        const data = await res.json();
+        
+        if(res.ok && data.status === 'OK') {
+            document.getElementById('successMessage').style.display = 'flex';
+            document.getElementById('username').value = '';
+            document.getElementById('phone').value = '';
+            document.getElementById('description').value = '';
+            
+            setTimeout(() => {
+                document.getElementById('successMessage').style.display = 'none';
+            }, 5000);
+        } else {
+            throw new Error('خطا در ارسال');
+        }
+    } catch(e) {
+        document.getElementById('errorMessage').style.display = 'flex';
+        setTimeout(() => {
+            document.getElementById('errorMessage').style.display = 'none';
+        }, 5000);
+    } finally {
+        btnText.textContent = originalText;
+        submitBtn.disabled = false;
+    }
+});

@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SoulsMods — The Tarnished Archive</title>
+  <link rel="stylesheet" type="text/css" href="../../Css/DownLoads/MAIN-MOD-D.CSS">
+</head>
+<body>
+
+  <!-- LIVE BACKGROUND CANVAS -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-vignette"></div>
+  <div class="bg-grain"></div>
+
+  <div class="page-wrapper">
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" dir="rtl">
+      <ul class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="downloads.html">دانلود مادها</a></li>
+        <li><a href="totorial.html">آموزش ها</a></li>
+        <li><a href="pishnahadat.html">پیشنهادات</a></li>
+      </ul>
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon">
+          <img src="../../Photos/32x32.png" alt="logo">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 1L10.5 6H15L11 9.5L12.5 15L8 12L3.5 15L5 9.5L1 6H5.5L8 1Z" fill="#c9a84c" opacity="0.9"/>
+          </svg>
+        </div>
+        SoulsBaz
+      </a>
+    </nav>
+
+    <main class="main-content" role="main">
+      <div class="glass-panel" role="region" aria-label="Mod browser">
+        <div class="corner-bl" aria-hidden="true"></div>
+        <div class="corner-br" aria-hidden="true"></div>
+
+        <header class="panel-header">
+          <div class="panel-header-left">
+            <div class="panel-title-row">
+              <div class="panel-ornament" aria-hidden="true">
+                <span></span>
+                <svg viewBox="0 0 10 10"><polygon points="5,0 10,10 0,10"/></svg>
+                <span></span>
+              </div>
+              <h1 class="panel-title">SoulsBaz Mod Archive</h1>
+              <div class="panel-ornament" aria-hidden="true">
+                <span style="background: linear-gradient(90deg, var(--gold-dim), transparent);"></span>
+                <svg viewBox="0 0 10 10"><polygon points="5,10 10,0 0,0"/></svg>
+                <span style="background: linear-gradient(90deg, transparent, var(--gold-dim));"></span>
+              </div>
+            </div>
+  
+          </div>
+
+          <div class="panel-header-right">
+            <div class="filter-tabs" role="tablist" aria-label="Filter mods">
+              <button class="filter-tab active" role="tab" aria-selected="true" data-filter="all">All</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="overhaul">Overhaul</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="gameplay">Gameplay</button>
+              <button class="filter-tab" role="tab" aria-selected="false" data-filter="visual">Visual</button>
+            </div>
+            
+            <div class="mod-count-badge"><strong id="mod-count">16</strong> Mods</div>
+          </div>
+        </header>
+
+        <div class="panel-scroll" id="panel-scroll" tabindex="0" role="feed" aria-label="Mod listings">
+
+          <div class="mod-grid" id="mod-grid">
+
+            <!-- ========================= CARD 1 (featured) ========================= -->
+
+            <article class="mod-card featured" data-category="overhaul" data-title="Convergence — Grand Overhaul" data-game="Elden Ring" data-author="Tarnished_Dev" style="animation: float-slow 3.5s ease-in-out 0s infinite;">
+              <div class="card-thumb">
+                <img src="https://images.pexels.com/photos/14201953/pexels-photo-14201953.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Convergence thumbnail" loading="lazy">
+
+                <div class="card-thumb-overlay"></div>
+
+                <div class="card-thumb-top">
+                  <div class="featured-badge">famous</div>
+                  <div class="card-status-dot" title="Active mod"></div>
+                </div>
+
+                <div class="card-thumb-bottom">
+                  <div class="card-stat">Elden Ring</div>
+                </div>
+
+              </div>
+              
+              <div class="card-body">
+                <div class="card-header-row"><h3 class="card-title">Convergence — Grand Overhaul</h3><span class="card-version">v3.2.1</span></div>
+                <p class="card-description">A sweeping overhaul of the Lands Between, adding 15 new classes, 200+ spells, and reimagined boss encounters with cinematic flair.</p>
+              </div>
+
+            </article>
+
+            <!-- ========================= CARD 2 (featured) ========================= -->
+
+            <article class="mod-card featured" data-category="visual" data-title="Ashen Blade Reskin" data-game="Dark Souls III" data-author="LordOfCinder" style="animation: float-slow 4s ease-in-out 0.06s infinite;">
+              <div class="card-thumb">
+                <img src="https://images.pexels.com/photos/10068861/pexels-photo-10068861.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=627&w=1200" alt="Ashen Blade Reskin thumbnail" loading="lazy">
+                <div class="card-thumb-overlay"></div>
+                <div class="card-thumb-top"><div class="featured-badge">famous</div><div class="card-status-dot"></div></div>
+                <div class="card-thumb-bottom"><div class="card-stat">Elden Ring</div></div>
+              </div>
+
+              <div class="card-body">
+                <div class="card-header-row"><h3 class="card-title">Ashen Blade Reskin</h3><span class="card-version">v1.0.4</span></div>
+                <p class="card-description">Retextures every weapon with hand-crafted 4K PBR materials, faithfully preserving the grim aesthetic.</p>
+              </div>
+            </article>
+
+            
+            <!-- جداکننده بخش "All Modifications" -->
+            <div style="grid-column: 1 / -1;">
+              <div class="section-divider">
+                <div class="section-divider-line"></div>
+                <div class="section-divider-label"><svg viewBox="0 0 10 10"><polygon points="5,0 10,10 0,10"/></svg>All Modifications<svg viewBox="0 0 10 10"><polygon points="5,10 10,0 0,0"/></svg></div>
+                <div class="section-divider-line"></div>
+              </div>
+              
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script src="../../JS/DownLoads/MAIN-MOD-D.JS"></script>
+</body>
+</html>

@@ -266,197 +266,7 @@
       opacity: 1;
     }
 
-    /* Card image area */
-    .card-image {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .game-card:hover .card-image {
-      transform: scale(1.04);
-    }
-
-    /* Dark gradient backgrounds for each game (CSS art) */
-    .card-bg {
-      position: absolute;
-      inset: 0;
-      transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
-    }
-
-    .game-card:hover .card-bg {
-      transform: scale(1.04);
-    }
-
-    /* Elden Ring */
-    .bg-elden {
-      background:
-        radial-gradient(ellipse 60% 70% at 50% 30%, rgba(201,148,20,0.3) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 60% at 30% 80%, rgba(80,50,10,0.4) 0%, transparent 50%),
-        linear-gradient(180deg, #1a1208 0%, #0d0c0a 40%, #080808 100%);
-    }
-
-    /* Bloodborne */
-    .bg-bloodborne {
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 20%, rgba(40,50,80,0.5) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 40% at 70% 70%, rgba(20,30,60,0.4) 0%, transparent 50%),
-        linear-gradient(180deg, #0d1018 0%, #080a10 40%, #070809 100%);
-    }
-
-    /* Dark Souls III */
-    .bg-ds3 {
-      background:
-        radial-gradient(ellipse 60% 50% at 70% 20%, rgba(60,60,80,0.4) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 60% at 30% 70%, rgba(30,25,15,0.5) 0%, transparent 50%),
-        linear-gradient(180deg, #0e0d12 0%, #090810 40%, #080808 100%);
-    }
-
-    /* Sekiro */
-    .bg-sekiro {
-      background:
-        radial-gradient(ellipse 80% 60% at 40% 30%, rgba(30,40,55,0.5) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 60% 70%, rgba(20,30,20,0.3) 0%, transparent 50%),
-        linear-gradient(180deg, #0a0e12 0%, #080a0e 40%, #080808 100%);
-    }
-
-    /* Dark Souls Remastered */
-    .bg-dsr {
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(80,45,10,0.35) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 30% 70%, rgba(40,20,5,0.4) 0%, transparent 50%),
-        linear-gradient(180deg, #100c06 0%, #0c0907 40%, #080808 100%);
-    }
-
-    /* Lies of P */
-    .bg-lop {
-      background:
-        radial-gradient(ellipse 60% 50% at 60% 20%, rgba(50,40,70,0.4) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 60% at 20% 70%, rgba(30,20,50,0.3) 0%, transparent 50%),
-        linear-gradient(180deg, #0e0b14 0%, #0a0810 40%, #070708 100%);
-    }
-
-    /* Thymesia */
-    .bg-thymesia {
-      background:
-        radial-gradient(ellipse 80% 60% at 30% 40%, rgba(20,30,45,0.5) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 70% 70%, rgba(10,15,25,0.4) 0%, transparent 50%),
-        linear-gradient(180deg, #090c10 0%, #070810 40%, #070809 100%);
-    }
-
-    /* Lords of the Fallen */
-    .bg-lotf {
-      background:
-        radial-gradient(ellipse 60% 60% at 50% 30%, rgba(20,80,80,0.3) 0%, transparent 60%),
-        radial-gradient(ellipse 80% 50% at 30% 70%, rgba(80,50,10,0.35) 0%, transparent 50%),
-        linear-gradient(180deg, #090e10 0%, #08100f 40%, #080808 100%);
-    }
-
-    /* Mortal Shell */
-    .bg-mortalshell {
-      background:
-        radial-gradient(ellipse 70% 50% at 50% 20%, rgba(50,45,60,0.4) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 50% at 70% 70%, rgba(30,25,40,0.35) 0%, transparent 50%),
-        linear-gradient(180deg, #0d0c12 0%, #0a0910 40%, #080808 100%);
-    }
-
-    /* Card visual elements */
-    .card-visual {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* CSS art for game icons/characters */
-    .card-glyph {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Elden Ring circle glyph */
-    .glyph-elden {
-      width: 80px;
-      height: 80px;
-    }
-    .glyph-elden svg {
-      width: 100%;
-      height: 100%;
-      filter: drop-shadow(0 0 20px rgba(201,148,20,0.8)) drop-shadow(0 0 40px rgba(201,148,20,0.4));
-    }
-
-    /* Gradient overlays */
-    .card-gradient-bottom {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: 50%;
-      background: linear-gradient(0deg, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
-    }
-
-    .card-gradient-top {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 30%;
-      background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 100%);
-    }
-
-    .card-overlay-hover {
-      position: absolute;
-      inset: 0;
-      background: rgba(201,168,76,0.04);
-      opacity: 0;
-      transition: var(--transition);
-    }
-
-    /* Card title area */
-    .card-title-area {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 58px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .card-game-title {
-      font-family: 'Cinzel', serif;
-      font-weight: 700;
-      text-align: center;
-      color: #fff;
-      text-shadow:
-        0 2px 4px rgba(0,0,0,0.8),
-        0 0 30px rgba(255,255,255,0.1);
-      padding: 0 16px;
-      line-height: 1.1;
-    }
-
-    .card-game-title.large { font-size: clamp(20px, 2.8vw, 30px); letter-spacing: 0.05em; }
-    .card-game-title.medium { font-size: clamp(17px, 2.2vw, 24px); letter-spacing: 0.04em; }
-    .card-game-title.small { font-size: clamp(14px, 1.8vw, 19px); letter-spacing: 0.06em; }
-
-    .card-game-subtitle {
-      font-family: 'Raleway', sans-serif;
-      font-size: 9px;
-      font-weight: 500;
-      letter-spacing: 0.22em;
-      color: rgba(255,255,255,0.55);
-      text-transform: uppercase;
-      text-align: center;
-    }
+    
 
     /* Card footer / stats */
     .card-footer {
@@ -613,83 +423,7 @@
       transform: rotate(0deg);
     }
 
-    /* ===== CSS ART: GAME CHARACTERS ===== */
 
-    /* Elden Ring golden ring */
-    .elden-ring-art {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .er-ring {
-      position: relative;
-      width: 100px;
-      height: 100px;
-    }
-
-    .er-ring::before, .er-ring::after {
-      content: '';
-      position: absolute;
-      border-radius: 50%;
-    }
-
-    .er-ring::before {
-      inset: 0;
-      border: 3px solid rgba(201,148,20,0.8);
-      box-shadow:
-        0 0 20px rgba(201,148,20,0.6),
-        inset 0 0 20px rgba(201,148,20,0.3),
-        0 0 60px rgba(201,148,20,0.2);
-      animation: rotateRing 8s linear infinite;
-    }
-
-    .er-ring::after {
-      inset: 15px;
-      border: 1.5px solid rgba(201,148,20,0.4);
-      box-shadow: 0 0 10px rgba(201,148,20,0.3);
-      animation: rotateRing 6s linear infinite reverse;
-    }
-
-    @keyframes rotateRing {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .er-inner-glow {
-      position: absolute;
-      inset: 30px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(201,148,20,0.4) 0%, rgba(201,148,20,0.1) 50%, transparent 70%);
-      box-shadow: 0 0 30px rgba(201,148,20,0.5);
-      animation: pulse 3s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 0.6; transform: scale(1); }
-      50% { opacity: 1; transform: scale(1.1); }
-    }
-
-    /* Mountain silhouettes for card backgrounds */
-    .mountain-silhouette {
-      position: absolute;
-      bottom: 56px;
-      left: 0;
-      right: 0;
-      height: 40%;
-      pointer-events: none;
-    }
-
-    /* Character silhouettes */
-    .char-silhouette {
-      position: absolute;
-      bottom: 58px;
-      left: 50%;
-      transform: translateX(-50%);
-      pointer-events: none;
-    }
 
     /* ===== RESPONSIVE ===== */
     @media (max-width: 1100px) {
@@ -758,44 +492,7 @@
       pointer-events: none;
     }
 
-    /* Title special styles */
-    .title-bloodborne { font-style: italic; }
-    .title-lop {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      padding-left: 10%;
-    }
-    .title-lop .lop-line1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(13px, 1.8vw, 20px);
-      color: rgba(255,255,255,0.9);
-      letter-spacing: 0.08em;
-    }
-    .title-lop .lop-p {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: clamp(30px, 4vw, 50px);
-      color: #c0392b;
-      line-height: 0.8;
-      text-shadow: 0 0 20px rgba(192,57,43,0.8), 0 0 40px rgba(192,57,43,0.4);
-    }
-    .title-lop .lop-line2 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(13px, 1.8vw, 20px);
-      color: rgba(255,255,255,0.9);
-      letter-spacing: 0.08em;
-    }
-
-    /* Mortal Shell special styling */
-    .title-mortalshell {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(18px, 2.4vw, 28px);
-      letter-spacing: 0.06em;
-      line-height: 1.2;
-      text-align: center;
-      color: rgba(255,255,255,0.88);
-      text-shadow: 0 2px 4px rgba(0,0,0,0.8), 0 0 20px rgba(100,80,150,0.3);
-    }
+    
 
     /* Hover glow line on card top */
     .card-top-glow {
@@ -809,9 +506,13 @@
       transition: var(--transition);
     }
 
+    
     .game-card:hover .card-top-glow {
       opacity: 1;
     }
+    
+
+    
 @media (max-width: 768px) {
   .navbar {
     flex-wrap: wrap;
@@ -830,7 +531,7 @@
     white-space: nowrap;
     justify-content: flex-start;
     gap: 4px;
-    padding: 2px 0 8px;
+    padding: 4px 0 8px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: thin;
     direction: rtl;

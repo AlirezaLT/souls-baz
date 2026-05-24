@@ -1,6 +1,4 @@
-/* ============================================================
-       STATIC MOD CARDS FILTER & SEARCH
-    ============================================================ */
+
 function updateModCount() {
   const visibleCards = document.querySelectorAll('#mod-grid .mod-card:not(.hidden)');
   document.getElementById('mod-count').innerText = visibleCards.length;
@@ -34,7 +32,8 @@ function filterCards() {
   updateModCount();
 }
 
-// Event listeners for filter tabs
+
+
 document.querySelectorAll('.filter-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     document.querySelectorAll('.filter-tab').forEach(t => {
@@ -47,22 +46,21 @@ document.querySelectorAll('.filter-tab').forEach(tab => {
   });
 });
 
-// Search input
+
 const searchInput = document.querySelector('.nav-search input');
 if (searchInput) {
   searchInput.addEventListener('input', filterCards);
 }
 
-// Initial filter (show all)
+
 filterCards();
 
-/* ============================================================
-       BACKGROUND PARTICLES (همان کد قبلی بدون تغییر)
-    ============================================================ */
+
+
 const canvasBg = document.getElementById('bg-canvas');
 const ctxBg = canvasBg.getContext('2d');
 
-const BG_SETTINGS = { particleCount: 120, speed: 0.4, glowIntensity: 0.6, opacity: 0.7, particleSize: 1.6 };
+const BG_SETTINGS = { particleCount: 140, speed: 0.6, glowIntensity: 0.7, opacity: 0.9, particleSize: 2.6 };
 let particles = [], animFrame, W, H;
 
 function resizeCanvasBg() {
@@ -81,7 +79,7 @@ class ParticleBg {
     this.y = initial ? Math.random() * H : H + Math.random() * 60;
     if (this.type === 'ember') {
       this.size = (0.8 + Math.random() * 1.8) * BG_SETTINGS.particleSize;
-      this.baseOpacity = (0.4 + Math.random() * 0.6) * BG_SETTINGS.opacity;
+      this.baseOpacity = (0.6 + Math.random() * 0.8) * BG_SETTINGS.opacity;
       this.color = `rgba(201, 168, 76, ${this.baseOpacity})`;
       this.speedY = -(0.3 + Math.random() * 0.7) * BG_SETTINGS.speed;
       this.speedX = (Math.random() - 0.5) * 0.4 * BG_SETTINGS.speed;
@@ -195,9 +193,8 @@ resizeCanvasBg();
 initParticles();
 animateBg();
 
-/* ============================================================
-       SETTINGS PANEL CONTROLS
-    ============================================================ */
+
+
 const toggleBtn = document.getElementById('settings-toggle');
 const dropdown = document.getElementById('settings-dropdown');
 if (toggleBtn && dropdown) {

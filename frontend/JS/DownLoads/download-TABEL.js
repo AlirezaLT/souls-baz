@@ -27,26 +27,7 @@
       }
     })();
 
-    // ===== Card Hover Sound Effect (optional visual enhancement) =====
-    const cards = document.querySelectorAll('.game-card');
 
-    cards.forEach(card => {
-      card.addEventListener('mouseenter', function() {
-        this.style.zIndex = '10';
-      });
-
-      card.addEventListener('mouseleave', function() {
-        this.style.zIndex = '';
-      });
-
-      // Keyboard navigation
-      card.addEventListener('keydown', function(e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          this.classList.toggle('active');
-        }
-      });
-    });
 
     // ===== Parallax on mouse move (subtle) =====
     let ticking = false;
@@ -134,14 +115,4 @@
         });
         setTimeout(() => particle.remove(), 1600);
       }
-    }
-
-    // ===== Elden Ring ring animation randomizer =====
-    const erRing = document.querySelector('.er-ring');
-    if (erRing) {
-      setInterval(() => {
-        const scale = 0.95 + Math.random() * 0.1;
-        erRing.style.transform = `scale(${scale})`;
-        setTimeout(() => { erRing.style.transform = 'scale(1)'; }, 300);
-      }, 3000);
     }

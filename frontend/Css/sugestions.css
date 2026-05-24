@@ -1,6 +1,4 @@
-        /* ========================================
-           ROOT COLOR SYSTEM
-        ======================================== */
+
         :root {
             --gold: #c9a84c;
             --gold-light: #e2c47a;
@@ -18,9 +16,7 @@
             --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* ========================================
-           RESET & BASE
-        ======================================== */
+
         *, *::before, *::after {
             margin: 0;
             padding: 0;
@@ -41,9 +37,7 @@
             position: relative;
         }
 
-        /* ========================================
-           CUSTOM SCROLLBAR
-        ======================================== */
+
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -58,9 +52,7 @@
             background: var(--gold);
         }
 
-        /* ========================================
-           ANIMATED BACKGROUND — EMBER ATMOSPHERE
-        ======================================== */
+
         .atmosphere {
             position: fixed;
             top: 0;
@@ -72,7 +64,7 @@
             overflow: hidden;
         }
 
-        /* Bottom ember glow */
+
         .ember-glow {
             position: absolute;
             bottom: -10%;
@@ -95,7 +87,7 @@
             100% { opacity: 0.7; transform: translateX(-50%) scale(0.98); }
         }
 
-        /* Smoke layers */
+
         .smoke-layer {
             position: absolute;
             bottom: 0;
@@ -128,7 +120,8 @@
             50% { transform: translateY(-120px) scale(1); opacity: 0.06; }
         }
 
-        /* Particle canvas */
+       
+
         #particleCanvas {
             position: fixed;
             top: 0;
@@ -139,7 +132,8 @@
             pointer-events: none;
         }
 
-        /* Vignette overlay */
+        
+
         .vignette {
             position: fixed;
             top: 0;
@@ -151,9 +145,7 @@
             background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%);
         }
 
-        /* ========================================
-           NAVIGATION BAR
-        ======================================== */
+
         .navbar {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -247,9 +239,8 @@
     .nav-links a:hover { color: var(--gold); }
     .nav-links a:hover::after { left: 14px; right: 14px; }
 
-        /* ========================================
-           MAIN CONTENT LAYOUT
-        ======================================== */
+     
+
         .main-content {
             position: relative;
             z-index: 10;
@@ -261,9 +252,7 @@
             padding: 100px 1.5rem 60px;
         }
 
-        /* ========================================
-           PAGE TITLE
-        ======================================== */
+      
         .page-title {
             text-align: center;
             margin-bottom: 2.5rem;
@@ -312,9 +301,7 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ========================================
-           ORNATE PANEL — THE ANCIENT RELIC
-        ======================================== */
+      
         .panel-container {
             position: relative;
             width: 100%;
@@ -347,7 +334,8 @@
             overflow: visible;
         }
 
-        /* Inner glow line at top */
+        
+
         .panel::before {
             content: '';
             position: absolute;
@@ -359,7 +347,8 @@
             opacity: 0.4;
         }
 
-        /* Bottom glow line */
+        
+
         .panel::after {
             content: '';
             position: absolute;
@@ -371,9 +360,8 @@
             opacity: 0.2;
         }
 
-        /* ========================================
-           ORNATE CORNERS — BLADE-LIKE ORNAMENTS
-        ======================================== */
+       
+
         .corner {
             position: absolute;
             width: 50px;
@@ -382,7 +370,8 @@
             pointer-events: none;
         }
 
-        /* Top-Right Corner */
+    
+
         .corner--tr {
             top: -6px;
             right: -6px;
@@ -447,7 +436,7 @@
             opacity: 0.5;
         }
 
-        /* Top-Left Corner */
+
         .corner--tl {
             top: -6px;
             left: -6px;
@@ -512,7 +501,7 @@
             opacity: 0.5;
         }
 
-        /* Bottom-Right Corner */
+
         .corner--br {
             bottom: -6px;
             right: -6px;
@@ -577,7 +566,8 @@
             opacity: 0.5;
         }
 
-        /* Bottom-Left Corner */
+    
+
         .corner--bl {
             bottom: -6px;
             left: -6px;
@@ -642,7 +632,8 @@
             opacity: 0.5;
         }
 
-        /* Corner flicker animation */
+        
+
         .corner-blade {
             animation: cornerFlicker 4s ease-in-out infinite alternate;
         }
@@ -652,7 +643,7 @@
             50% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.6), inset 0 0 8px rgba(201, 168, 76, 0.3); }
         }
 
-        /* Side ornament lines (mid-edges) */
+
         .edge-ornament {
             position: absolute;
             z-index: 5;
@@ -698,9 +689,8 @@
             box-shadow: 0 0 6px rgba(201, 168, 76, 0.3);
         }
 
-        /* ========================================
-           FORM STYLES
-        ======================================== */
+       
+
         .form-group {
             margin-bottom: 1.8rem;
             position: relative;
@@ -786,7 +776,7 @@
             line-height: 1.7;
         }
 
-        /* Textarea custom scrollbar */
+
         .form-textarea::-webkit-scrollbar {
             width: 4px;
         }
@@ -798,7 +788,6 @@
             border-radius: 2px;
         }
 
-        /* Input decoration line */
         .form-group::after {
             content: '';
             position: absolute;
@@ -813,9 +802,7 @@
             display: none;
         }
 
-        /* ========================================
-           SUBMIT BUTTON — FORGED & ANCIENT
-        ======================================== */
+
         .btn-container {
             margin-top: 2rem;
             position: relative;
@@ -891,7 +878,8 @@
             transform: none;
         }
 
-        /* Button corner accents */
+      
+
         .btn-corner {
             position: absolute;
             width: 10px;
@@ -926,7 +914,8 @@
             border-left: 1.5px solid var(--gold);
         }
 
-        /* Loading spinner */
+        
+
         .btn-spinner {
             display: none;
             width: 18px;
@@ -951,92 +940,96 @@
             to { transform: rotate(360deg); }
         }
 
-        /* ========================================
-           SUCCESS MESSAGE
-        ======================================== */
-        .success-message {
-            margin-top: 1.5rem;
-            padding: 1.2rem 1.5rem;
-            background: linear-gradient(135deg, 
-                rgba(201, 168, 76, 0.06) 0%,
-                rgba(201, 168, 76, 0.03) 100%
-            );
-            border: 1px solid rgba(201, 168, 76, 0.2);
-            border-radius: 8px;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-            pointer-events: none;
-            box-shadow: 0 0 30px rgba(201, 168, 76, 0.06);
-            position: relative;
-            overflow: hidden;
-        }
+      
 
-        .success-message.visible {
-            opacity: 1;
-            transform: translateY(0);
-            pointer-events: auto;
-        }
+.success-message {
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    background: linear-gradient(135deg, 
+        rgba(201, 168, 76, 0.06) 0%,
+        rgba(201, 168, 76, 0.03) 100%
+    );
+    border: 1px solid rgba(201, 168, 76, 0.2);
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+    box-shadow: 0 0 30px rgba(201, 168, 76, 0.06);
+    position: relative;
+    overflow: hidden;
+}
 
-        .success-message::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(to right, transparent, var(--gold), transparent);
-            opacity: 0.4;
-        }
+.success-message.visible {
+    max-height: 200px;
+    margin-top: 1.5rem;
+    padding: 1.2rem 1.5rem;
+    opacity: 1;
+    pointer-events: auto;
+}
 
-        .success-icon {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-            display: block;
-            animation: successPulse 2s ease-in-out infinite;
-        }
+.success-message::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    opacity: 0.4;
+}
 
-        @keyframes successPulse {
-            0%, 100% { text-shadow: 0 0 10px rgba(201, 168, 76, 0.3); }
-            50% { text-shadow: 0 0 25px rgba(201, 168, 76, 0.5); }
-        }
+.success-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+    animation: successPulse 2s ease-in-out infinite;
+}
 
-        .success-message p {
-            font-size: 0.82rem;
-            line-height: 1.9;
-            color: var(--text-secondary);
-            font-weight: 400;
-        }
+@keyframes successPulse {
+    0%, 100% { text-shadow: 0 0 10px rgba(201, 168, 76, 0.3); }
+    50% { text-shadow: 0 0 25px rgba(201, 168, 76, 0.5); }
+}
 
-        /* ========================================
-           ERROR MESSAGE
-        ======================================== */
-        .error-message {
-            margin-top: 1rem;
-            padding: 0.8rem 1.2rem;
-            background: rgba(180, 40, 40, 0.08);
-            border: 1px solid rgba(180, 40, 40, 0.2);
-            border-radius: 6px;
-            text-align: center;
-            opacity: 0;
-            transform: translateY(5px);
-            transition: all 0.4s ease;
-        }
+.success-message p {
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--text-secondary);
+    font-weight: 400;
+    margin: 0;
+}
 
-        .error-message.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
 
-        .error-message p {
-            font-size: 0.8rem;
-            color: #c47a7a;
-        }
+.error-message {
+    margin: 0;
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    background: rgba(180, 40, 40, 0.08);
+    border: 1px solid rgba(180, 40, 40, 0.2);
+    border-radius: 6px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
-        /* ========================================
-           BOTTOM QUOTE — SOULS LORE
-        ======================================== */
+.error-message.visible {
+    max-height: 120px;
+    margin-top: 1rem;
+    padding: 0.8rem 1.2rem;
+    opacity: 1;
+}
+
+.error-message p {
+    font-size: 0.8rem;
+    color: #c47a7a;
+    margin: 0;
+}
+
+      
+
         .bottom-quote {
             margin-top: 3rem;
             text-align: center;
@@ -1090,9 +1083,8 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* ========================================
-           RESPONSIVE DESIGN
-        ======================================== */
+       
+
         @media (max-width: 640px) {
             .panel {
                 padding: 2rem 1.5rem;
@@ -1150,9 +1142,6 @@
                 font-size: 0.78rem;
             }
 
-            /* .navbar {
-                padding: 0 1rem;
-            } */
         }
 
         @media (max-width: 400px) {
@@ -1165,9 +1154,8 @@
             }
         }
 
-        /* ========================================
-           AMBIENT FLOATING RUNES (CSS only)
-        ======================================== */
+        
+
         .ambient-rune {
             position: fixed;
             width: 2px;
@@ -1210,7 +1198,8 @@
             80% { opacity: 0.2; }
         }
 
-        /* Field validation */
+       
+        
         .form-input.invalid,
         .form-textarea.invalid {
             border-color: rgba(180, 60, 60, 0.4);

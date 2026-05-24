@@ -701,34 +701,40 @@ color: var(--text-primary);
   box-shadow: var(--shadow-card), var(--shadow-gold), inset 0 1px 0 rgba(201,168,76,0.09);
 clip-path: polygon(0px 22px, 14px 8px, 22px 0px, calc(100% - 22px) 0px, calc(100% - 14px) 8px, 100% 22px, 100% calc(100% - 22px), calc(100% - 14px) calc(100% - 8px), calc(100% - 22px) 100%, 22px 100%, 14px calc(100% - 8px), 0px calc(100% - 22px));
 }
+
 .sdonate-panel__inner { padding: 36px 44px; }
 .sdonate-progress-zone {
   margin-bottom: 30px;
   padding-bottom: 28px;
   border-bottom: 1px solid var(--border-subtle);
 }
+
 .sdonate-progress-header {
   display: flex;
   justify-content: space-between;
   margin-bottom: 12px;
   gap: 12px;
 }
+
 .sdonate-progress-pct {
   font-size: clamp(1.4rem, 2.5vw, 1.9rem);
   color: var(--gold-light);
   text-shadow: 0 0 20px rgba(201,168,76,0.6);
   min-width: 64px;
 }
+
 .sdonate-progress-label {
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
+
 .sdonate-progress-meta {
   font-size: 0.72rem;
   color: var(--text-muted);
 }
+
 .sdonate-progress-track {
   position: relative;
   width: 100%;
@@ -737,35 +743,34 @@ clip-path: polygon(0px 22px, 14px 8px, 22px 0px, calc(100% - 22px) 0px, calc(100
   border: 1px solid rgba(201,168,76,0.22);
   border-radius: 2px;
   overflow: hidden;
+  direction: ltr; 
 }
-
 
 .sdonate-progress-fill {
   position: absolute;
   top: 0;
   bottom: 0;
-  right: 0;          
+  left: 0;          
   width: 0%;
   overflow: visible;
   z-index: 2;
   transition: width 2s cubic-bezier(0.22, 0.61, 0.36, 1);
   background: linear-gradient(90deg, #b8922a 0%, var(--gold) 15%, var(--gold-light) 50%, var(--gold) 85%, #5a3d10 100%);
   box-shadow: 0 0 14px rgba(201,168,76,0.55), inset 0 1px 0 rgba(255,255,255,0.22);
-  border-radius: 0 2px 2px 0;
+  border-radius: 2px 0 0 2px; 
 }
-
 
 .sdonate-progress-fill__tip {
   position: absolute;
   top: -3px;
-  left: -2px;        
+  right: -2px;       
   bottom: -3px;
   width: 6px;
   background: var(--gold-light);
   box-shadow: 0 0 10px 4px rgba(226,196,122,0.7), 0 0 22px 8px rgba(201,168,76,0.35);
   animation: sdonate-tip-pulse 1.2s ease-in-out infinite alternate;
   z-index: 5;
-  border-radius: 2px 0 0 2px;
+  border-radius: 0 2px 2px 0;  
 }
 
 
@@ -902,7 +907,11 @@ gap: 13px;
   box-shadow: 0 0 10px rgba(201,168,76,0.2);
 }
 .sdonate-card__rank-num { font-size: 0.82rem; color: var(--gold); }
-.sdonate-card__info { flex: 1; min-width: 0; }
+.sdonate-card__info { display: flex;
+  flex-direction: column;    
+  justify-content: center;
+  flex: 1;
+  min-width: 0; }
 .sdonate-card__name {
   font-size: 0.85rem;
   color: var(--text-primary);
@@ -912,11 +921,13 @@ gap: 13px;
   text-overflow: ellipsis;
 }
 .sdonate-card__title {
-  font-size: 0.58rem;
+   font-size: 0.58rem;
   color: var(--text-muted);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   font-style: italic;
+  margin-top: 4px;           
+  line-height: 1.3;
 }
 .sdonate-card__amount {
   font-size: 0.95rem;
@@ -930,6 +941,9 @@ gap: 13px;
   flex-direction: column;
   gap: 14px;
 }
+
+
+
 .sdonate-treasurystat {
   padding: 14px 16px;
   background: linear-gradient(135deg, rgba(22,19,13,0.7) 0%, rgba(10,9,12,0.85) 100%);
@@ -1183,3 +1197,4 @@ gap: 13px;
     padding: 4px 10px;
   }
 }
+

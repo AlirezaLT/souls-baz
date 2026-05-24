@@ -1,7 +1,4 @@
-        /* ============================================
-           MODULE: Particle System — Ember & Ash
-        ============================================ */
-        const ParticleSystem = (() => {
+ const ParticleSystem = (() => {
             const canvas = document.getElementById('particleCanvas');
             const ctx = canvas.getContext('2d');
             let particles = [];
@@ -30,20 +27,20 @@
                     this.wobbleSpeed = Math.random() * 0.04 + 0.005;
                     this.wobbleAmp = Math.random() * 0.7 + 0.1;
 
-                    // Color variation: orange embers, golden ash, warm dust
+                
                     const colorType = Math.random();
                     if (colorType < 0.4) {
-                        // Orange ember
+                        
                         this.r = 201;
                         this.g = 120 + Math.floor(Math.random() * 48);
                         this.b = 30 + Math.floor(Math.random() * 30);
                     } else if (colorType < 0.75) {
-                        // Golden ash
+                        
                         this.r = 201;
                         this.g = 168;
                         this.b = 76;
                     } else {
-                        // Warm white dust
+                    
                         this.r = 200 + Math.floor(Math.random() * 32);
                         this.g = 190 + Math.floor(Math.random() * 30);
                         this.b = 170 + Math.floor(Math.random() * 30);
@@ -80,7 +77,7 @@
                 particles = [];
                 for (let i = 0; i < count; i++) {
                     const p = new Particle();
-                    p.y = Math.random() * height; // Spread initially
+                    p.y = Math.random() * height; 
                     particles.push(p);
                 }
                 animate();
@@ -102,26 +99,19 @@
             return { init };
         })();
 
-        /* ============================================
-           MODULE: Form Handler
-        ============================================ */
-        const FormHandler = (() => {
-            // ========================================
-            // BOT INTEGRATION CONFIG
-            // Replace these with actual values when connecting
-            // ========================================
-            const CONFIG = {
-                // Bale Bot API Configuration
-                BOT_TOKEN: '1809362229:49X0bcbJiGhMHuhmXGwwGnF6XJrq1NC5lyo',       // Replace with your Bale bot token
-                CHAT_ID: '1468834292',                 // Replace with target chat ID
-                API_BASE_URL: 'https://tapi.bale.ai/bot$token/sendMessage?chat_id=$chat_id&text=',     // Bale Bot API base URL
 
-                // Backend endpoint (if using custom backend)
+        const FormHandler = (() => {
+            const CONFIG = {
+                BOT_TOKEN: '1809362229:49X0bcbJiGhMHuhmXGwwGnF6XJrq1NC5lyo',       
+                CHAT_ID: '1468834292',                 
+                API_BASE_URL: 'https://tapi.bale.ai/bot$token/sendMessage?chat_id=$chat_id&text=',     
+
+                
                 BACKEND_URL: 'https://tapi.bale.ai/bot$token/sendMessage?chat_id=$chat_id&text=',
 
-                // Configuration flags
-                USE_BOT_DIRECT: true,    // Set true to send directly to Bale Bot
-                USE_BACKEND: true,       // Set true to use custom backend
+                
+                USE_BOT_DIRECT: true,    
+                USE_BACKEND: true,       
             };
 
             const form = document.getElementById('suggestionForm');
@@ -150,7 +140,7 @@
             function init() {
                 form.addEventListener('submit', handleSubmit);
 
-                // Real-time validation on blur
+            
                 Object.values(fields).forEach(field => {
                     field.el.addEventListener('blur', () => validateField(field));
                     field.el.addEventListener('input', () => {
@@ -181,14 +171,14 @@
             async function handleSubmit(e) {
                 e.preventDefault();
 
-                // Hide previous messages
+                
                 successMsg.classList.remove('visible');
                 errorMsg.classList.remove('visible');
 
-                // Validate
+               
                 if (!validateAll()) return;
 
-                // Gather data
+                
                 const data = {
                     username: fields.username.el.value.trim(),
                     phone: fields.phone.el.value.trim(),
@@ -196,31 +186,24 @@
                     timestamp: new Date().toISOString()
                 };
 
-                // Set loading state
+                
                 setLoading(true);
 
                 try {
                     let success = false;
 
-                    // ================================
-                    // METHOD 1: Direct Bale Bot API
-                    // ================================
+                    
                     if (CONFIG.USE_BOT_DIRECT) {
                         success = await sendToBaleBot(data);
                     }
 
-                    // ================================
-                    // METHOD 2: Custom Backend
-                    // ================================
+                   
                     else if (CONFIG.USE_BACKEND) {
                         success = await sendToBackend(data);
                     }
 
-                    // ================================
-                    // METHOD 3: Demo Mode (no backend)
-                    // ================================
+                
                     else {
-                        // Simulate API call for demo
                         await simulateDelay(1500);
                         success = true;
                         console.log('📨 Form Data (Demo Mode):', data);
@@ -229,7 +212,6 @@
                     if (success) {
                         showSuccess();
                         form.reset();
-                        // Clear any validation states
                         Object.values(fields).forEach(field => {
                             field.el.classList.remove('invalid');
                             field.errorEl.classList.remove('show');
@@ -246,9 +228,7 @@
                 }
             }
 
-            // ========================================
-            // Bale Bot API Integration
-            // ========================================
+
             async function sendToBaleBot(data) {
                 const message = formatMessage(data);
                 const url = `${CONFIG.API_BASE_URL}${CONFIG.BOT_TOKEN}/sendMessage`;
@@ -273,15 +253,13 @@
                 return result.ok === true;
             }
 
-            // ========================================
-            // Custom Backend Integration
-            // ========================================
+            
+
             async function sendToBackend(data) {
                 const response = await fetch(CONFIG.BACKEND_URL, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
-                        // 'Authorization': 'Bearer YOUR_AUTH_TOKEN', // If needed
                     },
                     body: JSON.stringify(data)
                 });
@@ -294,9 +272,8 @@
                 return result.success === true;
             }
 
-            // ========================================
-            // Message Formatter
-            // ========================================
+            
+
             function formatMessage(data) {
                 return `🛡 <b>پیشنهاد جدید - SoulsBaz</b>\n\n` +
                        `👤 <b>نام کاربری:</b> ${escapeHtml(data.username)}\n` +
@@ -310,9 +287,8 @@
                 return text.replace(/[&<>"']/g, m => map[m]);
             }
 
-            // ========================================
-            // UI Helpers
-            // ========================================
+            
+
             function setLoading(loading) {
                 submitBtn.classList.toggle('loading', loading);
                 submitBtn.disabled = loading;
@@ -335,15 +311,13 @@
             return { init };
         })();
 
-        /* ============================================
-           MODULE: Mobile Navigation
-        ============================================ */
+
         function toggleMobileMenu() {
             const navLinks = document.getElementById('navLinks');
             navLinks.classList.toggle('mobile-open');
         }
 
-        // Close mobile menu when clicking outside
+        
         document.addEventListener('click', (e) => {
             const navLinks = document.getElementById('navLinks');
             const menuBtn = document.querySelector('.mobile-menu-btn');
@@ -352,19 +326,20 @@
             }
         });
 
-        /* ============================================
-           INITIALIZATION
-        ============================================ */
-        document.addEventListener('DOMContentLoaded', () => {
-            ParticleSystem.init();
-            FormHandler.init();
-        });
+
         document.getElementById('suggestionForm').addEventListener('submit', async function(e) {
     e.preventDefault();
     
     const name = document.getElementById('username').value || 'ناشناس';
     const phone = document.getElementById('phone').value || 'ندارد';
     const msg = document.getElementById('description').value.trim();
+    
+    const successDiv = document.getElementById('successMessage');
+    const errorDiv = document.getElementById('errorMessage');
+    
+
+    successDiv.classList.remove('visible');
+    errorDiv.classList.remove('visible');
     
     if(!msg) {
         alert('⚠️ لطفاً پیام خود را وارد کنید!');
@@ -387,21 +362,21 @@
         const data = await res.json();
         
         if(res.ok && data.status === 'OK') {
-            document.getElementById('successMessage').style.display = 'flex';
+            successDiv.classList.add('visible');
             document.getElementById('username').value = '';
             document.getElementById('phone').value = '';
             document.getElementById('description').value = '';
             
             setTimeout(() => {
-                document.getElementById('successMessage').style.display = 'none';
+                successDiv.classList.remove('visible');
             }, 5000);
         } else {
             throw new Error('خطا در ارسال');
         }
     } catch(e) {
-        document.getElementById('errorMessage').style.display = 'flex';
+        errorDiv.classList.add('visible');
         setTimeout(() => {
-            document.getElementById('errorMessage').style.display = 'none';
+            errorDiv.classList.remove('visible');
         }, 5000);
     } finally {
         btnText.textContent = originalText;

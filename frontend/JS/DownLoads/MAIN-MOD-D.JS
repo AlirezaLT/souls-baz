@@ -1,4 +1,3 @@
-
 function updateModCount() {
   const visibleCards = document.querySelectorAll('#mod-grid .mod-card:not(.hidden)');
   document.getElementById('mod-count').innerText = visibleCards.length;

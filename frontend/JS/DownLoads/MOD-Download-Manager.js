@@ -162,3 +162,33 @@ const tabBtns = document.querySelectorAll('.tab-btn');
   if (firstThumb && firstThumb.getAttribute('data-img')) {
   }
 })();
+
+
+
+(function initGallery() {
+  const mainImg = document.getElementById('mainShowcaseImg');
+  const thumbs = document.querySelectorAll('.showcase-thumb');
+
+  if (!mainImg || thumbs.length === 0) return;
+
+  const setActiveThumb = (activeThumb) => {
+    thumbs.forEach(thumb => thumb.classList.remove('active'));
+    activeThumb.classList.add('active');
+    const largeUrl = activeThumb.getAttribute('data-img');
+    if (largeUrl) {
+      mainImg.src = largeUrl;
+    }
+  };
+
+
+  thumbs.forEach(thumb => {
+    thumb.addEventListener('click', () => {
+      setActiveThumb(thumb);
+    });
+  });
+
+  
+  if (thumbs[0]) {
+    setActiveThumb(thumbs[0]);
+  }
+})();

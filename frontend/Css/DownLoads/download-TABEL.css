@@ -602,6 +602,7 @@
 
 
   .hero {
+    margin-top: 30px;
     padding: 40px 20px 30px;
     text-align: center;
   }
@@ -674,6 +675,7 @@
 
 @media (max-width: 600px) {
   .hero {
+    margin-top: 30px;
     padding: 30px 16px 24px;
   }
   .hero-title {
@@ -743,10 +745,13 @@
     gap: 10px;
   }
   .stat-value, .popular-name {
-    font-size: 12px;
+    font-size: 10px;
+    text-align: center;
   }
   .stat-label {
-    font-size: 9px;
+    font-size: 10px;
+    text-align: center;
+    margin-top: 8px;
   }
   .stat-icon svg {
     width: 13px;

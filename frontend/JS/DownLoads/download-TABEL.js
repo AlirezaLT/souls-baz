@@ -1,5 +1,4 @@
-  // ===== Floating Embers =====
-    (function createEmbers() {
+ (function createEmbers() {
       const container = document.getElementById('embers');
       const count = 75;
 
@@ -29,7 +28,7 @@
 
 
 
-    // ===== Parallax on mouse move (subtle) =====
+  
     let ticking = false;
     document.addEventListener('mousemove', function(e) {
       if (!ticking) {
@@ -53,7 +52,8 @@
       }
     });
 
-    // ===== Intersection Observer for entrance animations =====
+
+
     const observerOptions = {
       threshold: 0.1,
       rootMargin: '0px 0px -30px 0px'
@@ -73,7 +73,7 @@
       });
     }, observerOptions);
 
-    // Initial state for animation
+  
     cards.forEach(card => {
       card.style.opacity = '0';
       card.style.transform = 'translateY(20px)';
@@ -81,7 +81,7 @@
       cardObserver.observe(card);
     });
 
-    // ===== Particle spawn on card hover =====
+    
     cards.forEach(card => {
       card.addEventListener('mouseenter', function(e) {
         spawnParticles(this);
